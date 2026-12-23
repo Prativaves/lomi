@@ -11,6 +11,7 @@ jobs:
     steps:
       - name: Sync /opt/lomi/site from origin/main
         run: |
+          export HOME=/root
           git config --global --add safe.directory /opt/lomi/site
           git -C /opt/lomi/site fetch origin main
           git -C /opt/lomi/site reset --hard origin/main
