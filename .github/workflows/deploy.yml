@@ -1,0 +1,16 @@
+name: Deploy lomi.ge
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Sync /opt/lomi/site from origin/main
+        run: |
+          git config --global --add safe.directory /opt/lomi/site
+          git -C /opt/lomi/site fetch origin main
+          git -C /opt/lomi/site reset --hard origin/main
