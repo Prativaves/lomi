@@ -90,29 +90,28 @@
     .object-bar-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
     .obj-title h1 { font-size: 17px; font-weight: 700; line-height: 1.25; }
-    .obj-title .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .obj-title .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
-    .object-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
     .price-box {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 6px;
     }
-    .switches-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .switches-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     .pill-switch {
       display: inline-flex;
@@ -124,7 +123,7 @@
     .pill-switch button {
       border: 0;
       background: transparent;
-      padding: 2px 9px;
+      padding: 3px 9px;
       font-size: 12px;
       font-weight: 700;
       color: var(--muted);
@@ -136,15 +135,15 @@
       color: var(--text);
       box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
-    .price-main { font-size: 19px; font-weight: 800; line-height: 1.2; }
+    .price-main { font-size: 20px; font-weight: 800; line-height: 1.15; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 13px;
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 12px;
       font-weight: 600;
       text-decoration: none;
       border: 1px solid var(--border);
@@ -371,7 +370,7 @@
     .preview-loc { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
     /* Отдельный блок контактов на странице */
-    #contacts { scroll-margin-top: 132px; }
+    #contacts { scroll-margin-top: 104px; }
     .contacts-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -427,7 +426,7 @@
       .video-layout { grid-template-columns: 1fr; }
       .video-frame { max-width: 360px; margin: 0 auto; }
       .specs-grid { grid-template-columns: 1fr; }
-      .object-right, .price-box { align-items: flex-start; }
+      .price-box { align-items: flex-start; }
     }
     @media (max-width: 640px) {
       .contacts-grid { grid-template-columns: 1fr; }
@@ -458,23 +457,20 @@
         <div class="sub" data-i18n="subtitle">Теймураза Бочоришвили, 2-й тупик, 5 • 160.9 м² • 1/10 этаж • 3 входа</div>
       </div>
 
-      <div class="object-right">
-        <div class="price-box" data-rate-sqm-usd="15" data-area="160.9">
-          <div class="switches-row">
-            <div class="pill-switch" id="modeSwitch" role="group" aria-label="Mode">
-              <button type="button" data-mode="total" class="active" data-i18n="modeTotal">Total</button>
-              <button type="button" data-mode="sqm">1 m²</button>
-            </div>
-            <div class="pill-switch" id="curSwitch" role="group" aria-label="Currency">
-              <button type="button" data-cur="GEL">₾</button>
-              <button type="button" data-cur="USD" class="active">$</button>
-              <button type="button" data-cur="EUR">€</button>
-            </div>
+      <div class="price-box" data-rate-sqm-usd="15" data-area="160.9">
+        <div class="switches-row">
+          <div class="pill-switch" id="modeSwitch" role="group" aria-label="Mode">
+            <button type="button" data-mode="total" class="active" data-i18n="modeTotal">Total</button>
+            <button type="button" data-mode="sqm">1 m²</button>
           </div>
-          <div class="price-main" id="headerMain">$2,414</div>
+          <div class="pill-switch" id="curSwitch" role="group" aria-label="Currency">
+            <button type="button" data-cur="GEL">₾</button>
+            <button type="button" data-cur="USD" class="active">$</button>
+            <button type="button" data-cur="EUR">€</button>
+          </div>
+          <a class="btn btn-primary" href="#contacts" data-i18n="contactsBtn">Contacts</a>
         </div>
-
-        <a class="btn btn-primary" href="#contacts" data-i18n="contactsBtn">Contacts</a>
+        <div class="price-main" id="headerMain">$2,414</div>
       </div>
     </div>
   </header>
@@ -645,7 +641,7 @@
         planTitle: 'Floor plan', aboutTitle: 'About the space',
         videoDesc: 'Versatile 160.9 m² ground-floor commercial space with storefronts and three separate entrances.',
         specArea: 'Area', specFloor: 'Floor', specEntrances: 'Entrances', specState: 'Condition', specStateVal: 'Shell & core',
-        descTitle: 'Description & specs',
+        descTitle: 'Floor plan',
         descBody: 'Tbilisi, Gldani, Teimuraz Bochorishvili 2nd Dead End, 5. Three separate entrances support flexible zoning and logistics.',
         specAddress: 'Address', addressVal: 'T. Bochorishvili 2nd Dead End, 5',
         previewTitle: 'Catalog preview card', locShort: '📍 Teimuraz Bochorishvili 2nd Dead End, 5'
