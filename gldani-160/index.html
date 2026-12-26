@@ -90,23 +90,28 @@
     .object-bar-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 24px;
     }
     .obj-title h1 { font-size: 17px; font-weight: 700; line-height: 1.25; }
-    .obj-title .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .obj-title .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-    .price-actions {
+    .object-right {
       display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
     }
-    .price-box { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .price-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
     .switches-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .pill-switch {
@@ -131,15 +136,13 @@
       color: var(--text);
       box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
-    .price-row { display: flex; align-items: baseline; gap: 8px; }
-    .price-main { font-size: 18px; font-weight: 800; }
-    .price-secondary { font-size: 12px; color: var(--muted); }
+    .price-main { font-size: 19px; font-weight: 800; line-height: 1.2; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 9px 15px;
+      padding: 7px 14px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
@@ -368,7 +371,7 @@
     .preview-loc { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
     /* Отдельный блок контактов на странице */
-    #contacts { scroll-margin-top: 96px; }
+    #contacts { scroll-margin-top: 132px; }
     .contacts-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -424,7 +427,7 @@
       .video-layout { grid-template-columns: 1fr; }
       .video-frame { max-width: 360px; margin: 0 auto; }
       .specs-grid { grid-template-columns: 1fr; }
-      .price-box { align-items: flex-start; }
+      .object-right, .price-box { align-items: flex-start; }
     }
     @media (max-width: 640px) {
       .contacts-grid { grid-template-columns: 1fr; }
@@ -455,11 +458,11 @@
         <div class="sub" data-i18n="subtitle">Теймураза Бочоришвили, 2-й тупик, 5 • 160.9 м² • 1/10 этаж • 3 входа</div>
       </div>
 
-      <div class="price-actions">
+      <div class="object-right">
         <div class="price-box" data-rate-sqm-usd="15" data-area="160.9">
           <div class="switches-row">
             <div class="pill-switch" id="modeSwitch" role="group" aria-label="Mode">
-              <button type="button" data-mode="total" class="active" data-i18n="modeTotal">Общ.</button>
+              <button type="button" data-mode="total" class="active" data-i18n="modeTotal">Total</button>
               <button type="button" data-mode="sqm">1 m²</button>
             </div>
             <div class="pill-switch" id="curSwitch" role="group" aria-label="Currency">
@@ -468,13 +471,10 @@
               <button type="button" data-cur="EUR">€</button>
             </div>
           </div>
-          <div class="price-row">
-            <span class="price-main" id="headerMain">$2,414</span>
-            <span class="price-secondary" id="headerSub">$15 / m²</span>
-          </div>
+          <div class="price-main" id="headerMain">$2,414</div>
         </div>
 
-        <a class="btn btn-primary" href="#contacts" data-i18n="contactsBtn">Контакты</a>
+        <a class="btn btn-primary" href="#contacts" data-i18n="contactsBtn">Contacts</a>
       </div>
     </div>
   </header>
@@ -625,7 +625,7 @@
       ru: {
         title: 'Коммерческое помещение, Глдани',
         subtitle: 'Теймураза Бочоришвили, 2-й тупик, 5 • 160.9 м² • 1/10 этаж • 3 входа',
-        modeTotal: 'Общ.', contactsBtn: 'Контакты', contactsTitle: 'Связаться по объекту',
+        modeTotal: 'Total', contactsBtn: 'Contacts', contactsTitle: 'Связаться по объекту',
         call: 'Позвонить', copyPhone: 'Скопировать номер',
         tabPhoto: 'Фото', tabPlan: 'План', tabVideo: 'Видео',
         planTitle: 'Планировка помещения', aboutTitle: 'О помещении',
@@ -653,7 +653,7 @@
       ka: {
         title: 'კომერციული ფართი, გლდანი',
         subtitle: 'თეიმურაზ ბოჭორიშვილის მე-2 ჩიხი, 5 • 160.9 მ² • 1/10 სართული • 3 შესასვლელი',
-        modeTotal: 'სულ', contactsBtn: 'კონტაქტი', contactsTitle: 'დაკავშირება',
+        modeTotal: 'Total', contactsBtn: 'Contacts', contactsTitle: 'დაკავშირება',
         call: 'დარეკვა', copyPhone: 'ნომრის კოპირება',
         tabPhoto: 'ფოტო', tabPlan: 'გეგმა', tabVideo: 'ვიდეო',
         planTitle: 'გეგმარება', aboutTitle: 'ფართის შესახებ',
@@ -720,7 +720,7 @@
       b.addEventListener('click', () => setLang(b.dataset.lang));
     });
 
-    // Валюта + Общ./1m2 (15 $/m2)
+    // Валюта + Total / 1 m² (15 $/m²)
     const rates = { USD: 1, GEL: 2.75, EUR: 0.92 };
     const symbols = { USD: '$', GEL: '₾', EUR: '€' };
     const priceBox = document.querySelector('.price-box');
@@ -734,13 +734,11 @@
       const sqmVal = sqmUsd * rate;
       const totalVal = sqmVal * area;
 
-      const mainVal = currentMode === 'total' ? totalVal : sqmVal;
-      const subText = currentMode === 'total'
-        ? `${sym}${fmt(sqmVal)} / m²`
-        : `${sym}${fmt(totalVal)} · 160.9 m²`;
+      const mainText = currentMode === 'total'
+        ? sym + fmt(totalVal)
+        : `${sym}${fmt(sqmVal)} / m²`;
 
-      document.getElementById('headerMain').textContent = sym + fmt(mainVal);
-      document.getElementById('headerSub').textContent = subText;
+      document.getElementById('headerMain').textContent = mainText;
       document.getElementById('cardMain').textContent = sym + fmt(totalVal);
       document.getElementById('cardSub').textContent = `${sym}${fmt(sqmVal)} / m²`;
 
