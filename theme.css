@@ -1,1 +1,68 @@
+:root {
+  --color-brand: #4B5194;
+  --color-brand-hover: #5D91B7;
+  --color-icon: #5D91B7;
+  --color-text: #18202C;
 
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-muted: #667085;
+  --color-border: #e4e7ec;
+  --color-brand-soft: #eef1f8;
+  --color-dark: #111827;
+  --color-aqua: #14b8a6;
+  --color-aqua-dark: #0d9488;
+  --radius: 14px;
+}
+
+/* Локальные шрифты — без внешних запросов */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/inter-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/inter-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'LomiMod';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/mod-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'LomiMod';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/mod-regularbold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'LomiModCaps';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/mod-caps.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'LomiModCaps';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/mod-capsbold.woff2') format('woff2');
+}
