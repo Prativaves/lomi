@@ -1,4 +1,7 @@
 :root {
+    /* Шрифты*/
+  --font-sans: "InterLocal", "BPG110ModLocal", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  
   /* Основные цвета бренда и акцентов */
   --color-brand: #4B5194;
   --color-brand-hover: #5D91B7;
