@@ -1,1 +1,39 @@
+:root {
+  /* Основные цвета бренда и акцентов */
+  --color-brand: #4B5194;
+  --color-brand-hover: #5D91B7;
+  --color-brand-soft: #eef1f8;
+  --color-icon: #5D91B7;
 
+  /* Вторичный акцент (aqua) */
+  --color-aqua: #14b8a6;
+  --color-aqua-dark: #0d9488;
+  --color-aqua-splash: #06b6d4;
+
+  /* Нейтральные поверхности и текст */
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-text: #16181d;
+  --color-muted: #667085;
+  --color-border: #e4e7ec;
+  --color-dark: #111827;
+
+  /* Геометрия */
+  --radius-card: 14px;
+
+  /* Алиасы под оба текущих файла (чтобы не ломать существующие правила) */
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --text: var(--color-text);
+  --muted: var(--color-muted);
+  --border: var(--color-border);
+  --line: var(--color-border);
+  --brand: var(--color-brand);
+  --accent: var(--color-brand);
+  --accent-soft: var(--color-brand-soft);
+  --aqua: var(--color-aqua);
+  --aqua-dark: var(--color-aqua-dark);
+  --aqua-splash: var(--color-aqua-splash);
+  --dark: var(--color-dark);
+  --radius: var(--radius-card);
+}
