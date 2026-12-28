@@ -3,10 +3,10 @@
   --font-sans: "InterLocal", "BPG110ModLocal", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   
   /* Основные цвета бренда и акцентов */
-  --color-brand: #6789A2;
+  --color-brand: #76AAD0;
   --color-brand-hover: #5D91B7;
   --color-brand-soft: #eef1f8;
-  --color-icon: #6789A2;
+  --color-icon: #76AAD0;
 
   /* Вторичный акцент (aqua) */
   --color-aqua: #14b8a6;
