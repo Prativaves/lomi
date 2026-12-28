@@ -111,18 +111,20 @@
     }
     .lang-switch {
       display: inline-flex;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--surface);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
     }
     .lang-switch button {
       border: 0;
       background: transparent;
       color: var(--brand);
-      padding: 7px 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
     .lang-switch button[aria-pressed="true"] {
