@@ -332,28 +332,77 @@
       gap: 10px 24px;
       margin-top: 14px;
     }
+    .specs-grid--compact {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
     .spec-row {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
       font-size: 14px;
+      min-width: 0;
     }
-    .spec-row span:first-child { color: var(--muted); }
-    .spec-row span:last-child { font-weight: 600; }
+    .spec-row span:first-child { color: var(--muted); flex-shrink: 0; }
+    .spec-row span:last-child { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
 
-    /* Отдельный блок контактов на странице */
+    /* Двухколоночный блок: Описание слева + Карточка контактов справа */
     #contacts { scroll-margin-top: 104px; }
-    .contacts-grid {
+    .details-layout {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 20px;
     }
-    .contact-item {
+    .details-layout .card {
+      margin-bottom: 0;
+      min-width: 0;
+    }
+    .contacts-sticky {
+      position: sticky;
+      top: 104px;
+    }
+    .agent-card-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+    .agent-lion-box {
+      width: 112px;
+      height: 112px;
+      border: 2px solid var(--accent, #4B5194);
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      flex-shrink: 0;
+    }
+    .agent-lion-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .contact-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
+      gap: 12px;
+      padding: 10px 14px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--surface);
@@ -361,7 +410,116 @@
       color: var(--text);
       font-weight: 600;
       font-size: 14px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .contact-link:hover {
+      border-color: var(--accent, #4B5194);
+      color: var(--accent, #4B5194);
+    }
+    .contact-link-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-link svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent, #4B5194);
+      flex: none;
+    }
+    .contact-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .cal-cta-btn {
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--line, #e2e8f0);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--accent, #4B5194);
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .cal-cta-btn:hover {
+      border-color: var(--accent, #4B5194);
+      background: #f8fafc;
+    }
+    .cal-cta-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Модалка записи Cal.com */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .cal-modal {
+      width: 100%;
+      max-width: 820px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .modal-close {
+      border: 0;
+      background: transparent;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .cal-frame {
+      width: 100%;
+      height: 560px;
+      border: 0;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    .cal-fallback {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cal-fallback a {
+      color: var(--accent, #4B5194);
+      text-decoration: none;
+      font-weight: 600;
     }
 
     /* Футер */
@@ -430,6 +588,9 @@
         padding-bottom: 4px;
       }
       .thumb-btn { width: 132px; }
+      .details-layout { grid-template-columns: 1fr; }
+      .contacts-sticky { position: static; }
+      .cal-frame { height: 480px; }
     }
     @media (max-width: 820px) {
       .video-layout { grid-template-columns: 1fr; }
@@ -437,8 +598,9 @@
       .specs-grid { grid-template-columns: 1fr; }
       .price-box { align-items: flex-start; }
     }
-    @media (max-width: 640px) {
-      .contacts-grid { grid-template-columns: 1fr; }
+    @media (max-width: 520px) {
+      .agent-card-row { grid-template-columns: 1fr; }
+      .agent-lion-box { width: 88px; height: 88px; }
     }
   </style>
 </head>
@@ -545,43 +707,75 @@
       </div>
     </section>
 
-    <!-- Описание -->
-    <section class="card">
-      <div class="section-title" data-i18n="descTitle">Описание и характеристики</div>
-      <p style="font-size:14px;" data-i18n="descBody">
-        Тбилиси, Глдани, 2-й тупик Теймураза Бочоришвили, 5. Три отдельных входа позволяют разделить пространство или организовать удобную логистику.
-      </p>
-      <div class="specs-grid">
-        <div class="spec-row"><span data-i18n="specArea">Площадь</span><span>160.9 m²</span></div>
-        <div class="spec-row"><span data-i18n="specFloor">Этаж / этажность</span><span>1 / 10</span></div>
-        <div class="spec-row"><span data-i18n="specEntrances">Количество входов</span><span>3</span></div>
-        <div class="spec-row"><span data-i18n="specAddress">Адрес</span><span data-i18n="addressVal">Т. Бочоришвили, 2-й тупик, 5</span></div>
-      </div>
-    </section>
+    <!-- Двухколоночный блок: Описание слева + Карточка контактов справа -->
+    <div class="details-layout">
+      <section class="card">
+        <div class="section-title" data-i18n="descTitle">Описание и характеристики</div>
+        <p style="font-size:14px;color:var(--muted);" data-i18n="descBody">
+          1-й этаж с витринами и 3 отдельными входами под зонирование и логистику.
+        </p>
+        <div class="specs-grid specs-grid--compact">
+          <div class="spec-row"><span data-i18n="specArea">Площадь</span><span>160.9 m²</span></div>
+          <div class="spec-row"><span data-i18n="specFloor">Этаж / этажность</span><span>1 / 10</span></div>
+          <div class="spec-row"><span data-i18n="specEntrances">Количество входов</span><span>3</span></div>
+        </div>
+      </section>
 
-    <!-- Отдельный блок контактов на странице -->
-    <section class="card" id="contacts">
-      <div class="section-title" data-i18n="contactsTitle">Связаться по объекту</div>
-      <div class="contacts-grid">
-        <a class="contact-item" href="tel:+995571007986">
-          <span data-i18n="call">Позвонить</span>
-          <span>+995 571 007 986</span>
-        </a>
-        <a class="contact-item" href="https://wa.me/995571007986" target="_blank" rel="noopener noreferrer">
-          <span>WhatsApp</span>
-          <span>↗</span>
-        </a>
-        <a class="contact-item" href="https://t.me/lomi_ge" target="_blank" rel="noopener noreferrer">
-          <span>Telegram</span>
-          <span>↗</span>
-        </a>
-        <button type="button" class="contact-item" id="copyPhoneBtn">
-          <span data-i18n="copyPhone">Скопировать номер</span>
-          <span id="copyStatus">+995 571 007 986</span>
-        </button>
-      </div>
-    </section>
+      <section class="card contacts-sticky" id="contacts">
+        <div class="section-title" data-i18n="contactsTitle">Связаться по объекту</div>
+        <div class="agent-card-row">
+          <div class="agent-lion-box">
+            <img src="../lion-logo.svg" alt="LOMI" onerror="this.style.display='none'">
+          </div>
+          <div class="contact-stack">
+            <a class="contact-link" href="https://t.me/lomi_ge" target="_blank" rel="noopener noreferrer">
+              <span class="contact-link-left">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.5 4.3L2.9 11.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.5-1.8-1.2-1.4z"/>
+                </svg>
+                <span>Telegram</span>
+              </span>
+              <span class="contact-meta">@lomi_ge</span>
+            </a>
+
+            <a class="contact-link" href="https://wa.me/995571007986" target="_blank" rel="noopener noreferrer">
+              <span class="contact-link-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>WhatsApp</span>
+              </span>
+              <span class="contact-meta">+995 571 007 986</span>
+            </a>
+
+            <button type="button" class="cal-cta-btn" id="open-cal">
+              <span id="cal-btn-label">Book a Call (Time Zone)</span>
+              <small id="cal-btn-sub">Schedule a 30-min call in advance</small>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <div class="modal-backdrop" id="cal-modal" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
+    <div class="cal-modal">
+      <div class="modal-head">
+        <h2 id="cal-modal-title">Назначить 30-мин встречу</h2>
+        <button type="button" class="modal-close" id="cal-close" aria-label="Close">×</button>
+      </div>
+      <iframe
+        id="cal-iframe"
+        class="cal-frame"
+        title="Booking calendar"
+        loading="lazy">
+      </iframe>
+      <div class="cal-fallback">
+        <span id="cal-note">Слоты подстраиваются под ваш часовой пояс.</span>
+        <a id="cal-direct" href="https://cal.com/eduard-pipia/30min" target="_blank" rel="noopener noreferrer">Открыть в новой вкладке →</a>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
@@ -619,6 +813,9 @@
   </footer>
 
   <script>
+    const CAL_URL = "https://cal.com/eduard-pipia/30min";
+    const CAL_EMBED_URL = "https://cal.com/eduard-pipia/30min?embed=true";
+
     const gallery = [
       { src: 'media/facade.jpg', ru: 'Фасад', en: 'Facade', ka: 'ფასადი' },
       { src: 'media/concrete-1.jpg', ru: 'Внутри • бетон', en: 'Inside • concrete', ka: 'შიგნით • ბეტონი' },
@@ -633,40 +830,40 @@
         title: 'Коммерческое помещение, Глдани',
         subtitle: 'Теймураза Бочоришвили, 2-й тупик, 5 • 160.9 м² • 1/10 этаж • 3 входа',
         modeTotal: 'Total', contactsBtn: 'Contacts', contactsTitle: 'Связаться по объекту',
-        call: 'Позвонить', copyPhone: 'Скопировать номер',
+        calBtn: 'Book a Call (Time Zone)', calSub: 'Schedule a 30-min call in advance',
+        calTitle: 'Назначить 30-мин встречу', calNote: 'Слоты подстраиваются под ваш часовой пояс.', calDirect: 'Открыть в новой вкладке →',
         tabPhoto: 'Фото', tabPlan: 'План', tabVideo: 'Видео',
         planTitle: 'Планировка помещения', aboutTitle: 'О помещении',
         videoDesc: 'Универсальное коммерческое помещение 160.9 м² на 1-м этаже с витринами и тремя отдельными входами.',
         specArea: 'Площадь', specFloor: 'Этаж', specEntrances: 'Входы', specState: 'Состояние', specStateVal: 'Чёрный каркас',
         descTitle: 'Описание и характеристики',
-        descBody: 'Тбилиси, Глдани, 2-й тупик Теймураза Бочоришвили, 5. Три отдельных входа позволяют разделить пространство или организовать удобную логистику.',
-        specAddress: 'Адрес', addressVal: 'Т. Бочоришвили, 2-й тупик, 5'
+        descBody: '1-й этаж с витринами и 3 отдельными входами под зонирование и логистику.'
       },
       en: {
         title: 'Commercial Space, Gldani',
         subtitle: 'Teimuraz Bochorishvili 2nd Dead End, 5 • 160.9 m² • Floor 1/10 • 3 entrances',
         modeTotal: 'Total', contactsBtn: 'Contacts', contactsTitle: 'Contact about listing',
-        call: 'Call', copyPhone: 'Copy number',
+        calBtn: 'Book a Call (Time Zone)', calSub: 'Schedule a 30-min call in advance',
+        calTitle: 'Schedule a 30-min call', calNote: 'Slots sync automatically with your local time zone.', calDirect: 'Open in new tab →',
         tabPhoto: 'Photos', tabPlan: 'Floor Plan', tabVideo: 'Video',
         planTitle: 'Floor plan', aboutTitle: 'About the space',
         videoDesc: 'Versatile 160.9 m² ground-floor commercial space with storefronts and three separate entrances.',
         specArea: 'Area', specFloor: 'Floor', specEntrances: 'Entrances', specState: 'Condition', specStateVal: 'Shell & core',
         descTitle: 'Description & specs',
-        descBody: 'Tbilisi, Gldani, Teimuraz Bochorishvili 2nd Dead End, 5. Three separate entrances support flexible zoning and logistics.',
-        specAddress: 'Address', addressVal: 'T. Bochorishvili 2nd Dead End, 5'
+        descBody: 'Ground floor with storefronts and 3 separate entrances for zoning and logistics.'
       },
       ka: {
         title: 'კომერციული ფართი, გლდანი',
         subtitle: 'თეიმურაზ ბოჭორიშვილის მე-2 ჩიხი, 5 • 160.9 მ² • 1/10 სართული • 3 შესასვლელი',
         modeTotal: 'Total', contactsBtn: 'Contacts', contactsTitle: 'დაკავშირება',
-        call: 'დარეკვა', copyPhone: 'ნომრის კოპირება',
+        calBtn: 'ზარის დაჯავშნა (დროის ზონა)', calSub: '30-წუთიანი კონსულტაცია წინასწარ',
+        calTitle: '30-წუთიანი ზარის დაჯავშნა', calNote: 'სლოტები ავტომატურად ერგება თქვენს დროის ზონას.', calDirect: 'ახალ ჩანართში გახსნა →',
         tabPhoto: 'ფოტო', tabPlan: 'გეგმა', tabVideo: 'ვიდეო',
         planTitle: 'გეგმარება', aboutTitle: 'ფართის შესახებ',
         videoDesc: 'უნივერსალური 160.9 მ² კომერციული ფართი 1-ელ სართულზე, ვიტრინებით და 3 დამოუკიდებელი შესასვლელით.',
         specArea: 'ფართობი', specFloor: 'სართული', specEntrances: 'შესასვლელი', specState: 'მდგომარეობა', specStateVal: 'შავი კარკასი',
         descTitle: 'აღწერა და მახასიათებლები',
-        descBody: 'თბილისი, გლდანი, თ. ბოჭორიშვილის მე-2 ჩიხი, 5. სამი დამოუკიდებელი შესასვლელი ამარტივებს დაყოფასა და ლოგისტიკას.',
-        specAddress: 'მისამართი', addressVal: 'თ. ბოჭორიშვილის მე-2 ჩიხი, 5'
+        descBody: '1-ელი სართული ვიტრინებით და 3 დამოუკიდებელი შესასვლელით ზონირებისა და ლოგისტიკისთვის.'
       }
     };
 
@@ -707,6 +904,12 @@
     document.getElementById('nextPhoto').addEventListener('click', () => setPhoto(currentPhotoIdx + 1));
 
     // Язык
+    const calBtnLabel = document.getElementById('cal-btn-label');
+    const calBtnSub = document.getElementById('cal-btn-sub');
+    const calModalTitle = document.getElementById('cal-modal-title');
+    const calNote = document.getElementById('cal-note');
+    const calDirect = document.getElementById('cal-direct');
+
     function setLang(lang) {
       currentLang = i18n[lang] ? lang : 'ru';
       const dict = i18n[currentLang];
@@ -715,6 +918,11 @@
         const key = el.dataset.i18n;
         if (dict[key]) el.textContent = dict[key];
       });
+      calBtnLabel.textContent = dict.calBtn;
+      calBtnSub.textContent = dict.calSub;
+      calModalTitle.textContent = dict.calTitle;
+      calNote.textContent = dict.calNote;
+      calDirect.textContent = dict.calDirect;
       document.querySelectorAll('.lang-switch button').forEach(b => {
         b.classList.toggle('active', b.dataset.lang === currentLang);
       });
@@ -766,12 +974,27 @@
     const hash = window.location.hash.replace('#', '').toLowerCase();
     openTab(new URLSearchParams(window.location.search).get('tab') || hash || 'photo');
 
-    // Копирование номера в блоке контактов
-    document.getElementById('copyPhoneBtn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('+995571007986');
-        document.getElementById('copyStatus').textContent = '✓';
-      } catch (_) {}
+    // Модалка Cal.com
+    const openCalBtn = document.getElementById('open-cal');
+    const calModal = document.getElementById('cal-modal');
+    const calClose = document.getElementById('cal-close');
+    const calIframe = document.getElementById('cal-iframe');
+    calDirect.href = CAL_URL;
+
+    openCalBtn.addEventListener('click', () => {
+      if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') {
+        window.open(CAL_URL, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (!calIframe.src) calIframe.src = CAL_EMBED_URL;
+      calModal.classList.add('open');
+    });
+    calClose.addEventListener('click', () => calModal.classList.remove('open'));
+    calModal.addEventListener('click', (e) => {
+      if (e.target === calModal) calModal.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') calModal.classList.remove('open');
     });
 
     setPhoto(0);
