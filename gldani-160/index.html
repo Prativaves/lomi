@@ -151,10 +151,11 @@
 
     .price-line {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 8px;
     }
     .price-main { font-size: 20px; font-weight: 800; line-height: 1.15; }
+    .price-period { font-size: 12px; color: var(--muted); font-weight: 600; }
 
     /* Контент */
     .container {
@@ -332,10 +333,6 @@
       gap: 10px 24px;
       margin-top: 14px;
     }
-    .specs-grid--compact {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
     .spec-row {
       display: flex;
       justify-content: space-between;
@@ -349,53 +346,100 @@
     .spec-row span:first-child { color: var(--muted); flex-shrink: 0; }
     .spec-row span:last-child { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
 
+    /* Иконки-чипы характеристик под описанием */
+    .spec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .spec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f9fafb;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .spec-chip svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent, #4B5194);
+      flex: none;
+    }
+
     /* Двухколоночный блок: Описание слева + Карточка контактов справа */
     #contacts { scroll-margin-top: 104px; }
     .details-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr);
       gap: 20px;
-      align-items: start;
+      align-items: stretch;
       margin-bottom: 20px;
     }
     .details-layout .card {
       margin-bottom: 0;
       min-width: 0;
-    }
-    .contacts-sticky {
-      position: sticky;
-      top: 104px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .agent-card-row {
       display: grid;
       grid-template-columns: 112px minmax(0, 1fr);
       gap: 16px;
-      align-items: center;
+      align-items: stretch;
+      flex: 1;
     }
     .agent-lion-box {
-      width: 112px;
-      height: 112px;
-      border: 2px solid var(--accent, #4B5194);
+      border: 1.5px solid var(--border);
       border-radius: 12px;
-      background: #ffffff;
+      background: #f8fafc;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      flex-shrink: 0;
+      gap: 8px;
+      padding: 12px 10px;
+      text-align: center;
     }
     .agent-lion-box img {
-      width: 100%;
-      height: 100%;
+      width: 54px;
+      height: 54px;
       object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
     }
+    .agent-lion-fallback {
+      display: none;
+      width: 54px;
+      height: 54px;
+      color: var(--accent, #4B5194);
+    }
+    .agent-lion-box.is-fallback img { display: none; }
+    .agent-lion-box.is-fallback .agent-lion-fallback { display: block; }
+    .agent-caption {
+      font-size: 11px;
+      line-height: 1.3;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .agent-caption strong {
+      display: block;
+      color: var(--text);
+      font-size: 12px;
+    }
+
     .contact-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
+      justify-content: space-between;
     }
     .contact-link {
       display: flex;
@@ -440,23 +484,20 @@
       gap: 2px;
       width: 100%;
       padding: 11px 14px;
-      border: 1px solid var(--line, #e2e8f0);
+      border: 0;
       border-radius: 12px;
-      background: #ffffff;
-      color: var(--accent, #4B5194);
+      background: var(--accent, #4B5194);
+      color: #ffffff;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.15s ease;
     }
-    .cal-cta-btn:hover {
-      border-color: var(--accent, #4B5194);
-      background: #f8fafc;
-    }
+    .cal-cta-btn:hover { opacity: 0.94; }
     .cal-cta-btn small {
       font-size: 11px;
       font-weight: 500;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     /* Модалка записи Cal.com */
@@ -588,8 +629,7 @@
         padding-bottom: 4px;
       }
       .thumb-btn { width: 132px; }
-      .details-layout { grid-template-columns: 1fr; }
-      .contacts-sticky { position: static; }
+      .details-layout { grid-template-columns: 1fr; align-items: start; }
       .cal-frame { height: 480px; }
     }
     @media (max-width: 820px) {
@@ -600,7 +640,7 @@
     }
     @media (max-width: 520px) {
       .agent-card-row { grid-template-columns: 1fr; }
-      .agent-lion-box { width: 88px; height: 88px; }
+      .agent-lion-box { flex-direction: row; justify-content: flex-start; padding: 12px 14px; text-align: left; }
     }
   </style>
 </head>
@@ -634,11 +674,12 @@
             <button type="button" data-mode="total" class="active" data-i18n="modeTotal">Total</button>
             <button type="button" data-mode="sqm">1 m²</button>
           </div>
-          <a class="contact-chip" href="#contacts" data-i18n="contactsBtn">Contacts</a>
+          <a class="contact-chip" href="#contacts" data-i18n="contactsBtn">Контакты</a>
         </div>
 
         <div class="price-line">
           <div class="price-main" id="headerMain">$2,414</div>
+          <span class="price-period" id="headerPeriod">/ мес</span>
           <div class="pill-switch" id="curSwitch" role="group" aria-label="Currency">
             <button type="button" data-cur="GEL">₾</button>
             <button type="button" data-cur="USD" class="active">$</button>
@@ -710,23 +751,58 @@
     <!-- Двухколоночный блок: Описание слева + Карточка контактов справа -->
     <div class="details-layout">
       <section class="card">
-        <div class="section-title" data-i18n="descTitle">Описание и характеристики</div>
-        <p style="font-size:14px;color:var(--muted);" data-i18n="descBody">
-          1-й этаж с витринами и 3 отдельными входами под зонирование и логистику.
-        </p>
-        <div class="specs-grid specs-grid--compact">
-          <div class="spec-row"><span data-i18n="specArea">Площадь</span><span>160.9 m²</span></div>
-          <div class="spec-row"><span data-i18n="specFloor">Этаж / этажность</span><span>1 / 10</span></div>
-          <div class="spec-row"><span data-i18n="specEntrances">Количество входов</span><span>3</span></div>
+        <div>
+          <div class="section-title" data-i18n="descTitle">Описание</div>
+          <p style="font-size:14px;color:var(--muted);" data-i18n="descBody">
+            1-й этаж с витринами и 3 отдельными входами под зонирование и логистику.
+          </p>
+        </div>
+
+        <div class="spec-chips" aria-label="Характеристики">
+          <div class="spec-chip" id="chipArea" title="Площадь" aria-label="Площадь: 160.9 m²">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+            </svg>
+            <span>160.9 m²</span>
+          </div>
+
+          <div class="spec-chip" id="chipFloor" title="Этаж / этажность" aria-label="Этаж: 1 из 10">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 20h6v-5h5v-5h5V4"/>
+            </svg>
+            <span>1 / 10</span>
+          </div>
+
+          <div class="spec-chip" id="chipEntrances" title="Количество входов" aria-label="Входов: 3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <path d="M10 17l5-5-5-5"/>
+              <path d="M15 12H3"/>
+            </svg>
+            <span>3</span>
+          </div>
         </div>
       </section>
 
-      <section class="card contacts-sticky" id="contacts">
+      <section class="card" id="contacts">
         <div class="section-title" data-i18n="contactsTitle">Связаться по объекту</div>
         <div class="agent-card-row">
-          <div class="agent-lion-box">
-            <img src="../lion-logo.svg" alt="LOMI" onerror="this.style.display='none'">
+          <div class="agent-lion-box" id="agentLionBox">
+            <img
+              src="../lion-mark.svg"
+              alt="LOMI"
+              onerror="document.getElementById('agentLionBox').classList.add('is-fallback')"
+            >
+            <svg class="agent-lion-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="7"/>
+              <path d="M9 11.5h.01M15 11.5h.01M9.5 15c1.5 1.2 3.5 1.2 5 0"/>
+            </svg>
+            <div class="agent-caption">
+              <strong data-i18n="agentName">Эдуард Пипия</strong>
+              <span data-i18n="agentRole">Брокер · LOMI</span>
+            </div>
           </div>
+
           <div class="contact-stack">
             <a class="contact-link" href="https://t.me/lomi_ge" target="_blank" rel="noopener noreferrer">
               <span class="contact-link-left">
@@ -749,8 +825,8 @@
             </a>
 
             <button type="button" class="cal-cta-btn" id="open-cal">
-              <span id="cal-btn-label">Book a Call (Time Zone)</span>
-              <small id="cal-btn-sub">Schedule a 30-min call in advance</small>
+              <span id="cal-btn-label">Запланировать звонок</span>
+              <small id="cal-btn-sub">30 минут · по вашему часовому поясу</small>
             </button>
           </div>
         </div>
@@ -829,41 +905,50 @@
       ru: {
         title: 'Коммерческое помещение, Глдани',
         subtitle: 'Теймураза Бочоришвили, 2-й тупик, 5 • 160.9 м² • 1/10 этаж • 3 входа',
-        modeTotal: 'Total', contactsBtn: 'Contacts', contactsTitle: 'Связаться по объекту',
-        calBtn: 'Book a Call (Time Zone)', calSub: 'Schedule a 30-min call in advance',
+        modeTotal: 'Total', periodMonth: '/ мес', periodSqmMonth: '/ m² · мес',
+        contactsBtn: 'Контакты', contactsTitle: 'Связаться по объекту',
+        agentName: 'Эдуард Пипия', agentRole: 'Брокер · LOMI',
+        calBtn: 'Запланировать звонок', calSub: '30 минут · по вашему часовому поясу',
         calTitle: 'Назначить 30-мин встречу', calNote: 'Слоты подстраиваются под ваш часовой пояс.', calDirect: 'Открыть в новой вкладке →',
         tabPhoto: 'Фото', tabPlan: 'План', tabVideo: 'Видео',
         planTitle: 'Планировка помещения', aboutTitle: 'О помещении',
         videoDesc: 'Универсальное коммерческое помещение 160.9 м² на 1-м этаже с витринами и тремя отдельными входами.',
         specArea: 'Площадь', specFloor: 'Этаж', specEntrances: 'Входы', specState: 'Состояние', specStateVal: 'Чёрный каркас',
-        descTitle: 'Описание и характеристики',
-        descBody: '1-й этаж с витринами и 3 отдельными входами под зонирование и логистику.'
+        descTitle: 'Описание',
+        descBody: '1-й этаж с витринами и 3 отдельными входами под зонирование и логистику.',
+        chipAreaTitle: 'Площадь', chipFloorTitle: 'Этаж / этажность', chipEntrancesTitle: 'Количество входов'
       },
       en: {
         title: 'Commercial Space, Gldani',
         subtitle: 'Teimuraz Bochorishvili 2nd Dead End, 5 • 160.9 m² • Floor 1/10 • 3 entrances',
-        modeTotal: 'Total', contactsBtn: 'Contacts', contactsTitle: 'Contact about listing',
-        calBtn: 'Book a Call (Time Zone)', calSub: 'Schedule a 30-min call in advance',
+        modeTotal: 'Total', periodMonth: '/ mo', periodSqmMonth: '/ m² · mo',
+        contactsBtn: 'Contacts', contactsTitle: 'Contact about listing',
+        agentName: 'Eduard Pipia', agentRole: 'Broker · LOMI',
+        calBtn: 'Book a Call', calSub: '30 min · in your time zone',
         calTitle: 'Schedule a 30-min call', calNote: 'Slots sync automatically with your local time zone.', calDirect: 'Open in new tab →',
         tabPhoto: 'Photos', tabPlan: 'Floor Plan', tabVideo: 'Video',
         planTitle: 'Floor plan', aboutTitle: 'About the space',
         videoDesc: 'Versatile 160.9 m² ground-floor commercial space with storefronts and three separate entrances.',
         specArea: 'Area', specFloor: 'Floor', specEntrances: 'Entrances', specState: 'Condition', specStateVal: 'Shell & core',
-        descTitle: 'Description & specs',
-        descBody: 'Ground floor with storefronts and 3 separate entrances for zoning and logistics.'
+        descTitle: 'Description',
+        descBody: 'Ground floor with storefronts and 3 separate entrances for zoning and logistics.',
+        chipAreaTitle: 'Area', chipFloorTitle: 'Floor / storeys', chipEntrancesTitle: 'Entrances'
       },
       ka: {
         title: 'კომერციული ფართი, გლდანი',
         subtitle: 'თეიმურაზ ბოჭორიშვილის მე-2 ჩიხი, 5 • 160.9 მ² • 1/10 სართული • 3 შესასვლელი',
-        modeTotal: 'Total', contactsBtn: 'Contacts', contactsTitle: 'დაკავშირება',
-        calBtn: 'ზარის დაჯავშნა (დროის ზონა)', calSub: '30-წუთიანი კონსულტაცია წინასწარ',
+        modeTotal: 'Total', periodMonth: '/ თვე', periodSqmMonth: '/ მ² · თვე',
+        contactsBtn: 'კონტაქტი', contactsTitle: 'დაკავშირება',
+        agentName: 'ედუარდ ფიფია', agentRole: 'ბროკერი · LOMI',
+        calBtn: 'ზარის დაჯავშნა', calSub: '30 წთ · თქვენს დროის ზონაში',
         calTitle: '30-წუთიანი ზარის დაჯავშნა', calNote: 'სლოტები ავტომატურად ერგება თქვენს დროის ზონას.', calDirect: 'ახალ ჩანართში გახსნა →',
         tabPhoto: 'ფოტო', tabPlan: 'გეგმა', tabVideo: 'ვიდეო',
         planTitle: 'გეგმარება', aboutTitle: 'ფართის შესახებ',
         videoDesc: 'უნივერსალური 160.9 მ² კომერციული ფართი 1-ელ სართულზე, ვიტრინებით და 3 დამოუკიდებელი შესასვლელით.',
         specArea: 'ფართობი', specFloor: 'სართული', specEntrances: 'შესასვლელი', specState: 'მდგომარეობა', specStateVal: 'შავი კარკასი',
-        descTitle: 'აღწერა და მახასიათებლები',
-        descBody: '1-ელი სართული ვიტრინებით და 3 დამოუკიდებელი შესასვლელით ზონირებისა და ლოგისტიკისთვის.'
+        descTitle: 'აღწერა',
+        descBody: '1-ელი სართული ვიტრინებით და 3 დამოუკიდებელი შესასვლელით ზონირებისა და ლოგისტიკისთვის.',
+        chipAreaTitle: 'ფართობი', chipFloorTitle: 'სართული / სართულიანობა', chipEntrancesTitle: 'შესასვლელები'
       }
     };
 
@@ -909,6 +994,9 @@
     const calModalTitle = document.getElementById('cal-modal-title');
     const calNote = document.getElementById('cal-note');
     const calDirect = document.getElementById('cal-direct');
+    const chipArea = document.getElementById('chipArea');
+    const chipFloor = document.getElementById('chipFloor');
+    const chipEntrances = document.getElementById('chipEntrances');
 
     function setLang(lang) {
       currentLang = i18n[lang] ? lang : 'ru';
@@ -918,6 +1006,9 @@
         const key = el.dataset.i18n;
         if (dict[key]) el.textContent = dict[key];
       });
+      chipArea.title = dict.chipAreaTitle;
+      chipFloor.title = dict.chipFloorTitle;
+      chipEntrances.title = dict.chipEntrancesTitle;
       calBtnLabel.textContent = dict.calBtn;
       calBtnSub.textContent = dict.calSub;
       calModalTitle.textContent = dict.calTitle;
@@ -927,6 +1018,7 @@
         b.classList.toggle('active', b.dataset.lang === currentLang);
       });
       setPhoto(currentPhotoIdx);
+      renderPrice();
     }
     document.querySelectorAll('.lang-switch button').forEach(b => {
       b.addEventListener('click', () => setLang(b.dataset.lang));
@@ -941,6 +1033,7 @@
     const fmt = n => Math.round(n).toLocaleString('en-US');
 
     function renderPrice() {
+      const dict = i18n[currentLang] || i18n.ru;
       const rate = rates[currentCur];
       const sym = symbols[currentCur];
       const sqmVal = sqmUsd * rate;
@@ -948,9 +1041,12 @@
 
       const mainText = currentMode === 'total'
         ? sym + fmt(totalVal)
-        : `${sym}${fmt(sqmVal)} / m²`;
+        : sym + fmt(sqmVal);
 
       document.getElementById('headerMain').textContent = mainText;
+      document.getElementById('headerPeriod').textContent = currentMode === 'total'
+        ? dict.periodMonth
+        : dict.periodSqmMonth;
 
       document.querySelectorAll('#curSwitch button').forEach(b => b.classList.toggle('active', b.dataset.cur === currentCur));
       document.querySelectorAll('#modeSwitch button').forEach(b => b.classList.toggle('active', b.dataset.mode === currentMode));
