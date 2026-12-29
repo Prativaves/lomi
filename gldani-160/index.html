@@ -470,8 +470,8 @@
       text-align: center;
     }
     .agent-lion-box img {
-      width: 66px;
-      height: 66px;
+      width: 88px;
+      height: 88px;
       object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
@@ -484,17 +484,6 @@
     }
     .agent-lion-box.is-fallback img { display: none; }
     .agent-lion-box.is-fallback .agent-lion-fallback { display: block; }
-    .agent-caption {
-      font-size: 11px;
-      line-height: 1.3;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .agent-caption strong {
-      display: block;
-      color: var(--text);
-      font-size: 12px;
-    }
 
     .contact-stack {
       display: flex;
@@ -869,10 +858,6 @@
               <circle cx="12" cy="12" r="7"/>
               <path d="M9 11.5h.01M15 11.5h.01M9.5 15c1.5 1.2 3.5 1.2 5 0"/>
             </svg>
-            <div class="agent-caption">
-              <strong data-i18n="agentName">Эдуард Пипия</strong>
-              <span data-i18n="agentRole">Брокер · LOMI</span>
-            </div>
           </div>
 
           <div class="contact-stack">
@@ -1170,12 +1155,12 @@
 
 
     // === АДРЕС ДЛЯ КАРТЫ (менять только здесь) ===
-    const MAP_ADDRESS = "Teimuraz Bochorishvili 2nd Dead End 5, Tbilisi";
+    const MAP_ADDRESS = "41.770, 44.820"; // координаты из Google Maps (или адрес) для метки
     const mapFrame = document.getElementById('mapFrame');
     const mapExtLink = document.getElementById('mapExtLink');
     if (mapFrame && mapExtLink) {
       const q = encodeURIComponent(MAP_ADDRESS);
-      mapFrame.src = `https://maps.google.com/maps?q=${q}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+      mapFrame.src = `https://maps.google.com/maps?q=${q}&hl=${currentLang}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
       mapExtLink.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
     }
 
