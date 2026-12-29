@@ -345,27 +345,6 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-    .poi-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .poi-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    .poi-btn.active {
-      border-color: var(--accent, #4B5194);
-      color: var(--accent, #4B5194);
-      background: transparent;
-    }
     .map-ext-link {
       font-size: 13px;
       font-weight: 600;
@@ -826,12 +805,8 @@
     <!-- 4. Карта (#map) -->
     <section class="tab-panel card" id="tab-map">
       <div class="map-toolbar">
-        <div class="poi-filters" id="poiFilters" role="group" aria-label="Nearby categories">
-          <button type="button" class="poi-btn" data-poi="markets" data-i18n="poiMarkets">Маркеты</button>
-          <button type="button" class="poi-btn" data-poi="schools" data-i18n="poiSchools">Школы</button>
-          <button type="button" class="poi-btn" data-poi="transit" data-i18n="poiTransit">Транспорт</button>
-        </div>
-        <a class="map-ext-link" href="https://www.google.com/maps/search/?api=1&amp;query=Teimuraz+Bochorishvili+2nd+Dead+End+5+Tbilisi" target="_blank" rel="noopener noreferrer" data-i18n="mapExternal">Открыть в Google Maps →</a>
+        <span style="font-size:13px;color:var(--muted);font-weight:600;" data-i18n="mapHint">Глдани · Теймураза Бочоришвили, 2-й тупик, 5</span>
+        <a id="mapExtLink" class="map-ext-link" href="https://www.google.com/maps/search/?api=1&amp;query=Teimuraz+Bochorishvili+2nd+Dead+End+5+Tbilisi" target="_blank" rel="noopener noreferrer" data-i18n="mapExternal">Открыть в Google Maps →</a>
       </div>
       <div class="map-box">
         <iframe
@@ -839,48 +814,14 @@
           class="map-frame"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
-          title="Map — Gldani, Teimuraz Bochorishvili 2nd Dead End, 5"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=44.805%2C41.762%2C44.835%2C41.778&amp;layer=mapnik&amp;marker=41.770%2C44.820">
+          title="Google Map — Gldani, Teimuraz Bochorishvili 2nd Dead End, 5"
+          src="https://maps.google.com/maps?q=Teimuraz+Bochorishvili+2nd+Dead+End+5,+Tbilisi&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
         </iframe>
       </div>
     </section>
 
     <!-- Двухколоночный блок: Описание слева + Карточка контактов справа -->
     <div class="details-layout">
-      <section class="card">
-        <div>
-          <div class="section-title" data-i18n="descTitle">Описание</div>
-          <p style="font-size:14px;color:var(--muted);" data-i18n="descBody">
-            Первый этаж с фасадными витринами и тремя раздельными входами. Удобно разделить торговый зал, выдачу и разгрузку под ритейл, сервис или офис.
-          </p>
-        </div>
-
-        <div class="spec-chips" aria-label="Характеристики">
-          <div class="spec-chip" id="chipArea" title="Площадь" aria-label="Площадь: 160.9 m²">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-            </svg>
-            <span>160.9 m² · <small data-i18n="chipAreaLbl" style="font-weight:600;color:var(--muted);">Площадь</small></span>
-          </div>
-
-          <div class="spec-chip" id="chipFloor" title="Этаж / этажность" aria-label="Этаж: 1 из 10">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M4 20h6v-5h5v-5h5V4"/>
-            </svg>
-            <span>1 / 10 · <small data-i18n="chipFloorLbl" style="font-weight:600;color:var(--muted);">Этаж</small></span>
-          </div>
-
-          <div class="spec-chip" id="chipEntrances" title="Количество входов" aria-label="Входов: 3">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-              <path d="M10 17l5-5-5-5"/>
-              <path d="M15 12H3"/>
-            </svg>
-            <span>3 · <small data-i18n="chipEntrancesLbl" style="font-weight:600;color:var(--muted);">Входа</small></span>
-          </div>
-        </div>
-      </section>
-
       <section class="card">
         <div>
           <div class="section-title" data-i18n="descTitle">Описание</div>
@@ -1228,22 +1169,16 @@
     });
 
 
+    // === АДРЕС ДЛЯ КАРТЫ (менять только здесь) ===
+    const MAP_ADDRESS = "Teimuraz Bochorishvili 2nd Dead End 5, Tbilisi";
     const mapFrame = document.getElementById('mapFrame');
-    const mapViews = {
-      default: 'https://www.openstreetmap.org/export/embed.html?bbox=44.805%2C41.762%2C44.835%2C41.778&layer=mapnik&marker=41.770%2C44.820',
-      markets: 'https://www.openstreetmap.org/export/embed.html?bbox=44.808%2C41.765%2C44.832%2C41.776&layer=mapnik&marker=41.770%2C44.820',
-      schools: 'https://www.openstreetmap.org/export/embed.html?bbox=44.802%2C41.760%2C44.838%2C41.781&layer=mapnik&marker=41.770%2C44.820',
-      transit: 'https://www.openstreetmap.org/export/embed.html?bbox=44.798%2C41.758%2C44.842%2C41.784&layer=mapnik&marker=41.770%2C44.820'
-    };
-    let activePoi = null;
-    document.querySelectorAll('#poiFilters .poi-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.poi;
-        activePoi = activePoi === cat ? null : cat;
-        document.querySelectorAll('#poiFilters .poi-btn').forEach(b => b.classList.toggle('active', b.dataset.poi === activePoi));
-        mapFrame.src = mapViews[activePoi] || mapViews.default;
-      });
-    });
+    const mapExtLink = document.getElementById('mapExtLink');
+    if (mapFrame && mapExtLink) {
+      const q = encodeURIComponent(MAP_ADDRESS);
+      mapFrame.src = `https://maps.google.com/maps?q=${q}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+      mapExtLink.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+    }
+
     setPhoto(0);
     renderPrice();
   </script>
