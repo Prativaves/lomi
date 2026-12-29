@@ -156,7 +156,6 @@
       gap: 8px;
     }
     .price-main { font-size: 20px; font-weight: 800; line-height: 1.15; }
-    .price-period { font-size: 12px; color: var(--muted); font-weight: 600; }
 
     /* Контент */
     .container {
@@ -339,6 +338,57 @@
       text-decoration: none;
     }
 
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+      gap: 14px;
+      padding: 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .poi-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .poi-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .poi-btn.active {
+      border-color: var(--accent, #4B5194);
+      color: var(--accent, #4B5194);
+      background: var(--accent-soft, #f3f5fb);
+    }
+    .poi-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .poi-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+    }
+    .poi-item small { color: var(--muted); font-weight: 600; }
+    @media (max-width: 820px) {
+      .map-grid { grid-template-columns: 1fr; }
+    }
+
     /* План */
     .plan-box {
       background: #f9fafb;
@@ -497,9 +547,8 @@
       font-size: 14px;
       transition: border-color 0.2s ease, color 0.2s ease;
     }
-    .contact-link:hover {
+        .contact-link:hover {
       border-color: var(--accent, #4B5194);
-      color: var(--accent, #4B5194);
     }
     .contact-link-left {
       display: inline-flex;
@@ -534,9 +583,8 @@
       cursor: pointer;
       transition: border-color 0.2s ease, color 0.2s ease;
     }
-    .cal-cta-btn:hover {
+        .cal-cta-btn:hover {
       border-color: var(--accent, #4B5194);
-      color: var(--accent, #4B5194);
     }
     .cal-cta-btn small {
       font-size: 11px;
@@ -723,7 +771,6 @@
 
         <div class="price-line">
           <div class="price-main" id="headerMain">$2,414</div>
-          <span class="price-period" id="headerPeriod">/ мес</span>
           <div class="pill-switch" id="curSwitch" role="group" aria-label="Currency">
             <button type="button" data-cur="GEL">₾</button>
             <button type="button" data-cur="USD" class="active">$</button>
@@ -807,9 +854,20 @@
           title="Map — Gldani, Teimuraz Bochorishvili 2nd Dead End, 5"
           src="https://www.openstreetmap.org/export/embed.html?bbox=44.805%2C41.762%2C44.835%2C41.778&amp;layer=mapnik&amp;marker=41.770%2C44.820">
         </iframe>
-        <div class="map-meta">
-          <span data-i18n="mapHint">Глдани · 1-й этаж с витринами и 3 входами</span>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Teimuraz+Bochorishvili+2nd+Dead+End+5+Tbilisi" target="_blank" rel="noopener noreferrer" data-i18n="mapExternal">Открыть в Google Maps →</a>
+        <div class="map-grid">
+          <div>
+            <div class="poi-filters" id="poiFilters" role="group" aria-label="Nearby categories">
+              <button type="button" class="poi-btn active" data-poi="all" data-i18n="poiAll">Все</button>
+              <button type="button" class="poi-btn" data-poi="markets" data-i18n="poiMarkets">Маркеты</button>
+              <button type="button" class="poi-btn" data-poi="schools" data-i18n="poiSchools">Школы</button>
+              <button type="button" class="poi-btn" data-poi="transit" data-i18n="poiTransit">Транспорт</button>
+            </div>
+            <ul class="poi-list" id="poiList"></ul>
+          </div>
+          <div class="map-meta" style="border-top:0;padding:0;background:transparent;flex-direction:column;align-items:flex-start;justify-content:space-between;">
+            <span data-i18n="mapHint">Глдани · 1-й этаж с витринами и 3 входами</span>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Teimuraz+Bochorishvili+2nd+Dead+End+5+Tbilisi" target="_blank" rel="noopener noreferrer" data-i18n="mapExternal">Открыть в Google Maps →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -977,7 +1035,7 @@
         calBtn: 'Запланировать звонок', calSub: '30 минут · по вашему часовому поясу',
         calTitle: 'Назначить 30-мин встречу', calNote: 'Слоты подстраиваются под ваш часовой пояс.', calDirect: 'Открыть в новой вкладке →',
         tabPhoto: 'Фото', tabPlan: 'План', tabVideo: 'Видео', tabMap: 'Карта',
-        mapTitle: 'Расположение и подъезд', mapHint: 'Глдани · 1-й этаж с витринами и 3 входами', mapExternal: 'Открыть в Google Maps →',
+        mapTitle: 'Расположение и подъезд', mapHint: 'Глдани · 1-й этаж с витринами и 3 входами', mapExternal: 'Открыть в Google Maps →', poiAll: 'Все', poiMarkets: 'Маркеты', poiSchools: 'Школы', poiTransit: 'Транспорт',
         planTitle: 'Планировка помещения', aboutTitle: 'О помещении',
         videoDesc: 'Универсальное коммерческое помещение 160.9 м² на 1-м этаже с витринами и тремя отдельными входами.',
         specArea: 'Площадь', specFloor: 'Этаж', specEntrances: 'Входы', specState: 'Состояние', specStateVal: 'Чёрный каркас',
@@ -995,7 +1053,7 @@
         calBtn: 'Book a Call', calSub: '30 min · in your time zone',
         calTitle: 'Schedule a 30-min call', calNote: 'Slots sync automatically with your local time zone.', calDirect: 'Open in new tab →',
         tabPhoto: 'Photos', tabPlan: 'Floor Plan', tabVideo: 'Video', tabMap: 'Map',
-        mapTitle: 'Location & access', mapHint: 'Gldani · Ground floor with storefronts & 3 entrances', mapExternal: 'Open in Google Maps →',
+        mapTitle: 'Location & access', mapHint: 'Gldani · Ground floor with storefronts & 3 entrances', mapExternal: 'Open in Google Maps →', poiAll: 'All', poiMarkets: 'Markets', poiSchools: 'Schools', poiTransit: 'Transit',
         planTitle: 'Floor plan', aboutTitle: 'About the space',
         videoDesc: 'Versatile 160.9 m² ground-floor commercial space with storefronts and three separate entrances.',
         specArea: 'Area', specFloor: 'Floor', specEntrances: 'Entrances', specState: 'Condition', specStateVal: 'Shell & core',
@@ -1013,7 +1071,7 @@
         calBtn: 'ზარის დაჯავშნა', calSub: '30 წთ · თქვენს დროის ზონაში',
         calTitle: '30-წუთიანი ზარის დაჯავშნა', calNote: 'სლოტები ავტომატურად ერგება თქვენს დროის ზონას.', calDirect: 'ახალ ჩანართში გახსნა →',
         tabPhoto: 'ფოტო', tabPlan: 'გეგმა', tabVideo: 'ვიდეო', tabMap: 'რუკა',
-        mapTitle: 'მდებარეობა და მისასვლელი', mapHint: 'გლდანი · 1-ლი სართული ვიტრინებით და 3 შესასვლელით', mapExternal: 'Google Maps-ში გახსნა →',
+        mapTitle: 'მდებარეობა და მისასვლელი', mapHint: 'გლდანი · 1-ლი სართული ვიტრინებით და 3 შესასვლელით', mapExternal: 'Google Maps-ში გახსნა →', poiAll: 'ყველა', poiMarkets: 'მარკეტები', poiSchools: 'სკოლები', poiTransit: 'ტრანსპორტი',
         planTitle: 'გეგმარება', aboutTitle: 'ფართის შესახებ',
         videoDesc: 'უნივერსალური 160.9 მ² კომერციული ფართი 1-ელ სართულზე, ვიტრინებით და 3 დამოუკიდებელი შესასვლელით.',
         specArea: 'ფართობი', specFloor: 'სართული', specEntrances: 'შესასვლელი', specState: 'მდგომარეობა', specStateVal: 'შავი კარკასი',
@@ -1090,6 +1148,7 @@
         b.classList.toggle('active', b.dataset.lang === currentLang);
       });
       setPhoto(currentPhotoIdx);
+      renderPois();
       renderPrice();
     }
     document.querySelectorAll('.lang-switch button').forEach(b => {
@@ -1116,9 +1175,6 @@
         : sym + fmt(sqmVal);
 
       document.getElementById('headerMain').textContent = mainText;
-      document.getElementById('headerPeriod').textContent = currentMode === 'total'
-        ? dict.periodMonth
-        : dict.periodSqmMonth;
 
       document.querySelectorAll('#curSwitch button').forEach(b => b.classList.toggle('active', b.dataset.cur === currentCur));
       document.querySelectorAll('#modeSwitch button').forEach(b => b.classList.toggle('active', b.dataset.mode === currentMode));
@@ -1165,6 +1221,32 @@
       if (e.key === 'Escape') calModal.classList.remove('open');
     });
 
+
+    const pois = [
+      { cat: 'markets', ru: 'Супермаркеты и аптеки у квартала', en: 'Neighborhood markets & pharmacies', ka: 'მარკეტები და აფთიაქები', dist: '2–4 min' },
+      { cat: 'schools', ru: 'Общеобразовательные школы Глдани', en: 'Gldani public schools', ka: 'გლდანის სკოლები', dist: '5–8 min' },
+      { cat: 'transit', ru: 'Метро и остановки транспорта', en: 'Metro & bus stops', ka: 'მეტრო და გაჩერებები', dist: '6–10 min' }
+    ];
+    let currentPoiCat = 'all';
+    const poiListEl = document.getElementById('poiList');
+    function renderPois() {
+      const dict = i18n[currentLang] || i18n.ru;
+      const key = currentLang === 'en' ? 'en' : currentLang === 'ka' ? 'ka' : 'ru';
+      poiListEl.innerHTML = '';
+      pois.filter(p => currentPoiCat === 'all' || p.cat === currentPoiCat).forEach(p => {
+        const li = document.createElement('li');
+        li.className = 'poi-item';
+        li.innerHTML = `<span>${p[key]}</span><small>${p.dist}</small>`;
+        poiListEl.appendChild(li);
+      });
+      document.querySelectorAll('#poiFilters .poi-btn').forEach(b => b.classList.toggle('active', b.dataset.poi === currentPoiCat));
+    }
+    document.querySelectorAll('#poiFilters .poi-btn').forEach(b => b.addEventListener('click', () => {
+      currentPoiCat = b.dataset.poi;
+      renderPois();
+    }));
+
+    renderPois();
     setPhoto(0);
     renderPrice();
   </script>
