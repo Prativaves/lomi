@@ -298,6 +298,38 @@
       border-radius: 6px;
     }
 
+
+    /* Карта */
+    .map-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f3f5f8;
+    }
+    .map-frame {
+      width: 100%;
+      height: 380px;
+      border: 0;
+      display: block;
+    }
+    .map-meta {
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .map-meta a {
+      color: var(--accent, #4B5194);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
     /* План */
     .plan-box {
       background: #f9fafb;
@@ -396,20 +428,20 @@
       flex: 1;
     }
     .agent-lion-box {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      background: #f8fafc;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 10px;
+      padding: 8px 6px;
       text-align: center;
     }
     .agent-lion-box img {
-      width: 54px;
-      height: 54px;
+      width: 66px;
+      height: 66px;
       object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
@@ -696,6 +728,7 @@
       <button type="button" class="tab-btn active" data-tab="photo" data-i18n="tabPhoto">Фото</button>
       <button type="button" class="tab-btn" data-tab="plan" data-i18n="tabPlan">План</button>
       <button type="button" class="tab-btn" data-tab="video" data-i18n="tabVideo">Видео</button>
+      <button type="button" class="tab-btn" data-tab="map" data-i18n="tabMap">Карта</button>
     </div>
 
     <!-- 1. Фото: карусель + лента превью справа -->
@@ -748,6 +781,25 @@
       </div>
     </section>
 
+
+    <!-- 4. Карта (#map) -->
+    <section class="tab-panel card" id="tab-map">
+      <div class="section-title" data-i18n="mapTitle">Расположение и подъезд</div>
+      <div class="map-box">
+        <iframe
+          class="map-frame"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Map — Gldani, Teimuraz Bochorishvili 2nd Dead End, 5"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=44.805%2C41.762%2C44.835%2C41.778&amp;layer=mapnik&amp;marker=41.770%2C44.820">
+        </iframe>
+        <div class="map-meta">
+          <span data-i18n="mapHint">Глдани · 1-й этаж с витринами и 3 входами</span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Teimuraz+Bochorishvili+2nd+Dead+End+5+Tbilisi" target="_blank" rel="noopener noreferrer" data-i18n="mapExternal">Открыть в Google Maps →</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Двухколоночный блок: Описание слева + Карточка контактов справа -->
     <div class="details-layout">
       <section class="card">
@@ -763,14 +815,14 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
             </svg>
-            <span>160.9 m²</span>
+            <span>160.9 m² · <small data-i18n="chipAreaLbl" style="font-weight:600;color:var(--muted);">Площадь</small></span>
           </div>
 
           <div class="spec-chip" id="chipFloor" title="Этаж / этажность" aria-label="Этаж: 1 из 10">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M4 20h6v-5h5v-5h5V4"/>
             </svg>
-            <span>1 / 10</span>
+            <span>1 / 10 · <small data-i18n="chipFloorLbl" style="font-weight:600;color:var(--muted);">Этаж</small></span>
           </div>
 
           <div class="spec-chip" id="chipEntrances" title="Количество входов" aria-label="Входов: 3">
@@ -779,7 +831,7 @@
               <path d="M10 17l5-5-5-5"/>
               <path d="M15 12H3"/>
             </svg>
-            <span>3</span>
+            <span>3 · <small data-i18n="chipEntrancesLbl" style="font-weight:600;color:var(--muted);">Входа</small></span>
           </div>
         </div>
       </section>
@@ -910,13 +962,15 @@
         agentName: 'Эдуард Пипия', agentRole: 'Брокер · LOMI',
         calBtn: 'Запланировать звонок', calSub: '30 минут · по вашему часовому поясу',
         calTitle: 'Назначить 30-мин встречу', calNote: 'Слоты подстраиваются под ваш часовой пояс.', calDirect: 'Открыть в новой вкладке →',
-        tabPhoto: 'Фото', tabPlan: 'План', tabVideo: 'Видео',
+        tabPhoto: 'Фото', tabPlan: 'План', tabVideo: 'Видео', tabMap: 'Карта',
+        mapTitle: 'Расположение и подъезд', mapHint: 'Глдани · 1-й этаж с витринами и 3 входами', mapExternal: 'Открыть в Google Maps →',
         planTitle: 'Планировка помещения', aboutTitle: 'О помещении',
         videoDesc: 'Универсальное коммерческое помещение 160.9 м² на 1-м этаже с витринами и тремя отдельными входами.',
         specArea: 'Площадь', specFloor: 'Этаж', specEntrances: 'Входы', specState: 'Состояние', specStateVal: 'Чёрный каркас',
         descTitle: 'Описание',
         descBody: '1-й этаж с витринами и 3 отдельными входами под зонирование и логистику.',
-        chipAreaTitle: 'Площадь', chipFloorTitle: 'Этаж / этажность', chipEntrancesTitle: 'Количество входов'
+        chipAreaTitle: 'Площадь', chipFloorTitle: 'Этаж / этажность', chipEntrancesTitle: 'Количество входов',
+        chipAreaLbl: 'Площадь', chipFloorLbl: 'Этаж', chipEntrancesLbl: 'Входа'
       },
       en: {
         title: 'Commercial Space, Gldani',
@@ -926,13 +980,15 @@
         agentName: 'Eduard Pipia', agentRole: 'Broker · LOMI',
         calBtn: 'Book a Call', calSub: '30 min · in your time zone',
         calTitle: 'Schedule a 30-min call', calNote: 'Slots sync automatically with your local time zone.', calDirect: 'Open in new tab →',
-        tabPhoto: 'Photos', tabPlan: 'Floor Plan', tabVideo: 'Video',
+        tabPhoto: 'Photos', tabPlan: 'Floor Plan', tabVideo: 'Video', tabMap: 'Map',
+        mapTitle: 'Location & access', mapHint: 'Gldani · Ground floor with storefronts & 3 entrances', mapExternal: 'Open in Google Maps →',
         planTitle: 'Floor plan', aboutTitle: 'About the space',
         videoDesc: 'Versatile 160.9 m² ground-floor commercial space with storefronts and three separate entrances.',
         specArea: 'Area', specFloor: 'Floor', specEntrances: 'Entrances', specState: 'Condition', specStateVal: 'Shell & core',
         descTitle: 'Description',
         descBody: 'Ground floor with storefronts and 3 separate entrances for zoning and logistics.',
-        chipAreaTitle: 'Area', chipFloorTitle: 'Floor / storeys', chipEntrancesTitle: 'Entrances'
+        chipAreaTitle: 'Area', chipFloorTitle: 'Floor / storeys', chipEntrancesTitle: 'Entrances',
+        chipAreaLbl: 'Area', chipFloorLbl: 'Floor', chipEntrancesLbl: 'Entrances'
       },
       ka: {
         title: 'კომერციული ფართი, გლდანი',
@@ -942,13 +998,15 @@
         agentName: 'ედუარდ ფიფია', agentRole: 'ბროკერი · LOMI',
         calBtn: 'ზარის დაჯავშნა', calSub: '30 წთ · თქვენს დროის ზონაში',
         calTitle: '30-წუთიანი ზარის დაჯავშნა', calNote: 'სლოტები ავტომატურად ერგება თქვენს დროის ზონას.', calDirect: 'ახალ ჩანართში გახსნა →',
-        tabPhoto: 'ფოტო', tabPlan: 'გეგმა', tabVideo: 'ვიდეო',
+        tabPhoto: 'ფოტო', tabPlan: 'გეგმა', tabVideo: 'ვიდეო', tabMap: 'რუკა',
+        mapTitle: 'მდებარეობა და მისასვლელი', mapHint: 'გლდანი · 1-ლი სართული ვიტრინებით და 3 შესასვლელით', mapExternal: 'Google Maps-ში გახსნა →',
         planTitle: 'გეგმარება', aboutTitle: 'ფართის შესახებ',
         videoDesc: 'უნივერსალური 160.9 მ² კომერციული ფართი 1-ელ სართულზე, ვიტრინებით და 3 დამოუკიდებელი შესასვლელით.',
         specArea: 'ფართობი', specFloor: 'სართული', specEntrances: 'შესასვლელი', specState: 'მდგომარეობა', specStateVal: 'შავი კარკასი',
         descTitle: 'აღწერა',
         descBody: '1-ელი სართული ვიტრინებით და 3 დამოუკიდებელი შესასვლელით ზონირებისა და ლოგისტიკისთვის.',
-        chipAreaTitle: 'ფართობი', chipFloorTitle: 'სართული / სართულიანობა', chipEntrancesTitle: 'შესასვლელები'
+        chipAreaTitle: 'ფართობი', chipFloorTitle: 'სართული / სართულიანობა', chipEntrancesTitle: 'შესასვლელები',
+        chipAreaLbl: 'ფართი', chipFloorLbl: 'სართული', chipEntrancesLbl: 'შესასვლელი'
       }
     };
 
@@ -1059,7 +1117,7 @@
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
     function openTab(name) {
-      const target = ['photo', 'plan', 'video'].includes(name) ? name : 'photo';
+      const target = ['photo', 'plan', 'video', 'map'].includes(name) ? name : 'photo';
       tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === target));
       tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
     }
