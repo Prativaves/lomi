@@ -516,20 +516,27 @@
       gap: 2px;
       width: 100%;
       padding: 11px 14px;
-      border: 0;
+      border: 1.5px solid var(--accent, #4B5194);
       border-radius: 12px;
-      background: var(--accent, #4B5194);
-      color: #ffffff;
+      background: transparent;
+      color: var(--accent, #4B5194);
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.15s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-    .cal-cta-btn:hover { opacity: 0.94; }
+    .cal-cta-btn:hover {
+      background: var(--accent, #4B5194);
+      color: #ffffff;
+    }
     .cal-cta-btn small {
       font-size: 11px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.85);
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+    .cal-cta-btn:hover small {
+      color: rgba(255, 255, 255, 0.88);
     }
 
     /* Модалка записи Cal.com */
@@ -806,7 +813,7 @@
         <div>
           <div class="section-title" data-i18n="descTitle">Описание</div>
           <p style="font-size:14px;color:var(--muted);" data-i18n="descBody">
-            1-й этаж с витринами и 3 отдельными входами под зонирование и логистику.
+            Первый этаж с фасадными витринами и тремя раздельными входами. Удобно разделить торговый зал, выдачу и разгрузку под ритейл, сервис или офис.
           </p>
         </div>
 
@@ -841,7 +848,7 @@
         <div class="agent-card-row">
           <div class="agent-lion-box" id="agentLionBox">
             <img
-              src="../lion-mark.svg"
+              src="media/lion-mark.svg"
               alt="LOMI"
               onerror="document.getElementById('agentLionBox').classList.add('is-fallback')"
             >
@@ -968,7 +975,7 @@
         videoDesc: 'Универсальное коммерческое помещение 160.9 м² на 1-м этаже с витринами и тремя отдельными входами.',
         specArea: 'Площадь', specFloor: 'Этаж', specEntrances: 'Входы', specState: 'Состояние', specStateVal: 'Чёрный каркас',
         descTitle: 'Описание',
-        descBody: '1-й этаж с витринами и 3 отдельными входами под зонирование и логистику.',
+        descBody: 'Первый этаж с фасадными витринами и тремя раздельными входами. Удобно разделить торговый зал, выдачу и разгрузку под ритейл, сервис или офис.',
         chipAreaTitle: 'Площадь', chipFloorTitle: 'Этаж / этажность', chipEntrancesTitle: 'Количество входов',
         chipAreaLbl: 'Площадь', chipFloorLbl: 'Этаж', chipEntrancesLbl: 'Входа'
       },
@@ -986,7 +993,7 @@
         videoDesc: 'Versatile 160.9 m² ground-floor commercial space with storefronts and three separate entrances.',
         specArea: 'Area', specFloor: 'Floor', specEntrances: 'Entrances', specState: 'Condition', specStateVal: 'Shell & core',
         descTitle: 'Description',
-        descBody: 'Ground floor with storefronts and 3 separate entrances for zoning and logistics.',
+        descBody: 'Ground floor with storefronts and three separate entrances for flexible zoning. Suitable for separating sales, pickup, and deliveries across retail, service, or office use.',
         chipAreaTitle: 'Area', chipFloorTitle: 'Floor / storeys', chipEntrancesTitle: 'Entrances',
         chipAreaLbl: 'Area', chipFloorLbl: 'Floor', chipEntrancesLbl: 'Entrances'
       },
@@ -1004,7 +1011,7 @@
         videoDesc: 'უნივერსალური 160.9 მ² კომერციული ფართი 1-ელ სართულზე, ვიტრინებით და 3 დამოუკიდებელი შესასვლელით.',
         specArea: 'ფართობი', specFloor: 'სართული', specEntrances: 'შესასვლელი', specState: 'მდგომარეობა', specStateVal: 'შავი კარკასი',
         descTitle: 'აღწერა',
-        descBody: '1-ელი სართული ვიტრინებით და 3 დამოუკიდებელი შესასვლელით ზონირებისა და ლოგისტიკისთვის.',
+        descBody: 'პირველი სართული ვიტრინებით და სამი დამოუკიდებელი შესასვლელით ზონირებისთვის. მარტივად იყოფა სავაჭრო სივრცედ, გაცემის წერტილად და მიწოდების ზონად.',
         chipAreaTitle: 'ფართობი', chipFloorTitle: 'სართული / სართულიანობა', chipEntrancesTitle: 'შესასვლელები',
         chipAreaLbl: 'ფართი', chipFloorLbl: 'სართული', chipEntrancesLbl: 'შესასვლელი'
       }
