@@ -836,7 +836,7 @@
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           title="Google Map — Gldani, Teimuraz Bochorishvili 2nd Dead End, 5"
-          src="https://maps.google.com/maps?q=41.7932,44.8096&amp;hl=ru&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
+          src="https://maps.google.com/maps?q=41.7920,44.8082&amp;hl=ru&amp;t=&amp;z=18&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
         </iframe>
       </div>
     </section>
@@ -1187,13 +1187,13 @@
 
 
     // === АДРЕС ДЛЯ КАРТЫ (менять только здесь) ===
-    const MAP_ADDRESS = "41.7932, 44.8096"; // левее/выше Dr. Samkharadze's Home (уточни при необходимости)
+    const MAP_ADDRESS = "41.7920, 44.8082"; // ближе к синей точке на карте
     const mapFrame = document.getElementById('mapFrame');
     const mapExtLink = document.getElementById('mapExtLink');
     if (mapFrame && mapExtLink) {
       const q = encodeURIComponent(MAP_ADDRESS);
       const extUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
-      mapFrame.src = `https://maps.google.com/maps?q=${q}&hl=${currentLang}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
+      mapFrame.src = `https://maps.google.com/maps?q=${q}&hl=${currentLang}&t=&z=18&ie=UTF8&iwloc=&output=embed`;
       mapExtLink.href = extUrl;
     }
 
