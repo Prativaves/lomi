@@ -306,6 +306,7 @@
       border-radius: 6px;
     }
 
+
     /* Карта */
     .map-box {
       position: relative;
@@ -538,7 +539,7 @@
       font-size: 14px;
       transition: border-color 0.2s ease, color 0.2s ease;
     }
-    .contact-link:hover {
+        .contact-link:hover {
       border-color: var(--accent, #4B5194);
     }
     .contact-link-left {
@@ -574,7 +575,7 @@
       cursor: pointer;
       transition: border-color 0.2s ease, color 0.2s ease;
     }
-    .cal-cta-btn:hover {
+        .cal-cta-btn:hover {
       border-color: var(--accent, #4B5194);
     }
     .cal-cta-btn small {
@@ -821,6 +822,7 @@
       </div>
     </section>
 
+
     <!-- 4. Карта (#map) -->
     <section class="tab-panel card" id="tab-map">
       <div class="map-toolbar">
@@ -828,24 +830,13 @@
         <a id="mapExtLink" class="map-ext-link" href="https://www.google.com/maps/search/?api=1&amp;query=Teimuraz+Bochorishvili+2nd+Dead+End+5+Tbilisi" target="_blank" rel="noopener noreferrer" data-i18n="mapExternal">Открыть в Google Maps →</a>
       </div>
       <div class="map-box">
-        <a
-          id="mapAnchor"
-          class="map-anchor"
-          href="https://www.google.com/maps/search/?api=1&amp;query=41.7918,44.8108"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Открыть точку в Google Maps"
-        >
-          <span class="map-anchor-dot" aria-hidden="true"></span>
-          <span data-i18n="mapAnchorLabel">2-й тупик, 5 · у Samkharadze</span>
-        </a>
         <iframe
           id="mapFrame"
           class="map-frame"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           title="Google Map — Gldani, Teimuraz Bochorishvili 2nd Dead End, 5"
-          src="https://maps.google.com/maps?q=Teimuraz+Bochorishvili+2nd+Dead+End+5,+Tbilisi&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
+          src="https://maps.google.com/maps?q=41.7932,44.8096&amp;hl=ru&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
         </iframe>
       </div>
     </section>
@@ -1137,6 +1128,7 @@
     const fmt = n => Math.round(n).toLocaleString('en-US');
 
     function renderPrice() {
+      const dict = i18n[currentLang] || i18n.ru;
       const rate = rates[currentCur];
       const sym = symbols[currentCur];
       const sqmVal = sqmUsd * rate;
@@ -1193,17 +1185,16 @@
       if (e.key === 'Escape') calModal.classList.remove('open');
     });
 
+
     // === АДРЕС ДЛЯ КАРТЫ (менять только здесь) ===
-    const MAP_ADDRESS = "41.7918, 44.8108"; // ориентир рядом с Dr. Samkharadze's Home (уточни кликом на карте)
+    const MAP_ADDRESS = "41.7932, 44.8096"; // левее/выше Dr. Samkharadze's Home (уточни при необходимости)
     const mapFrame = document.getElementById('mapFrame');
     const mapExtLink = document.getElementById('mapExtLink');
-    const mapAnchor = document.getElementById('mapAnchor');
     if (mapFrame && mapExtLink) {
       const q = encodeURIComponent(MAP_ADDRESS);
       const extUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
-      mapFrame.src = `https://maps.google.com/maps?q=${q}&hl=${currentLang}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      mapFrame.src = `https://maps.google.com/maps?q=${q}&hl=${currentLang}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
       mapExtLink.href = extUrl;
-      if (mapAnchor) mapAnchor.href = extUrl;
     }
 
     setPhoto(0);
