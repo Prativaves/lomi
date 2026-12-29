@@ -164,6 +164,14 @@
       padding: 0 16px;
     }
 
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
     .tabs {
       display: inline-flex;
       background: var(--surface);
@@ -171,7 +179,26 @@
       border-radius: 12px;
       padding: 4px;
       gap: 4px;
-      margin-bottom: 16px;
+      margin-bottom: 0;
+    }
+    .tabs-contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .tabs-contact-link:hover {
+      border-color: var(--accent, #4B5194);
+      color: var(--accent, #4B5194);
     }
     .tab-btn {
       border: 0;
@@ -515,28 +542,24 @@
       align-items: flex-start;
       gap: 2px;
       width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid var(--accent, #4B5194);
+      padding: 10px 14px;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      background: transparent;
-      color: var(--accent, #4B5194);
+      background: var(--surface);
+      color: var(--text);
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease;
     }
     .cal-cta-btn:hover {
-      background: var(--accent, #4B5194);
-      color: #ffffff;
+      border-color: var(--accent, #4B5194);
+      color: var(--accent, #4B5194);
     }
     .cal-cta-btn small {
       font-size: 11px;
       font-weight: 500;
       color: var(--muted);
-      transition: color 0.2s ease;
-    }
-    .cal-cta-btn:hover small {
-      color: rgba(255, 255, 255, 0.88);
     }
 
     /* Модалка записи Cal.com */
@@ -730,12 +753,20 @@
   </header>
 
   <main class="container">
-    <!-- Порядок: Фото -> План -> Видео -->
-    <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="photo" data-i18n="tabPhoto">Фото</button>
-      <button type="button" class="tab-btn" data-tab="plan" data-i18n="tabPlan">План</button>
-      <button type="button" class="tab-btn" data-tab="video" data-i18n="tabVideo">Видео</button>
-      <button type="button" class="tab-btn" data-tab="map" data-i18n="tabMap">Карта</button>
+    <!-- Порядок: Фото -> План -> Видео -> Карта + Контакты справа -->
+    <div class="tabs-bar">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="photo" data-i18n="tabPhoto">Фото</button>
+        <button type="button" class="tab-btn" data-tab="plan" data-i18n="tabPlan">План</button>
+        <button type="button" class="tab-btn" data-tab="video" data-i18n="tabVideo">Видео</button>
+        <button type="button" class="tab-btn" data-tab="map" data-i18n="tabMap">Карта</button>
+      </div>
+      <a class="tabs-contact-link" href="#contacts">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span data-i18n="contactsBtn">Контакты</span>
+      </a>
     </div>
 
     <!-- 1. Фото: карусель + лента превью справа -->
