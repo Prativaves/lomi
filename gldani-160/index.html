@@ -306,13 +306,44 @@
       border-radius: 6px;
     }
 
-
     /* Карта */
     .map-box {
+      position: relative;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
       background: #f3f5f8;
+    }
+    .map-anchor {
+      position: absolute;
+      left: 36.2%;
+      top: 10.5%;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(27, 46, 128, 0.94);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+      border: 2px solid #fff;
+      transform: translate(-50%, 0);
+      white-space: nowrap;
+      pointer-events: auto;
+    }
+    .map-anchor:hover {
+      background: var(--accent, #4B5194);
+    }
+    .map-anchor-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #fff;
+      flex: none;
     }
     .map-frame {
       width: 100%;
@@ -507,7 +538,7 @@
       font-size: 14px;
       transition: border-color 0.2s ease, color 0.2s ease;
     }
-        .contact-link:hover {
+    .contact-link:hover {
       border-color: var(--accent, #4B5194);
     }
     .contact-link-left {
@@ -543,7 +574,7 @@
       cursor: pointer;
       transition: border-color 0.2s ease, color 0.2s ease;
     }
-        .cal-cta-btn:hover {
+    .cal-cta-btn:hover {
       border-color: var(--accent, #4B5194);
     }
     .cal-cta-btn small {
@@ -790,7 +821,6 @@
       </div>
     </section>
 
-
     <!-- 4. Карта (#map) -->
     <section class="tab-panel card" id="tab-map">
       <div class="map-toolbar">
@@ -798,6 +828,17 @@
         <a id="mapExtLink" class="map-ext-link" href="https://www.google.com/maps/search/?api=1&amp;query=Teimuraz+Bochorishvili+2nd+Dead+End+5+Tbilisi" target="_blank" rel="noopener noreferrer" data-i18n="mapExternal">Открыть в Google Maps →</a>
       </div>
       <div class="map-box">
+        <a
+          id="mapAnchor"
+          class="map-anchor"
+          href="https://www.google.com/maps/search/?api=1&amp;query=41.7918,44.8108"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Открыть точку в Google Maps"
+        >
+          <span class="map-anchor-dot" aria-hidden="true"></span>
+          <span data-i18n="mapAnchorLabel">2-й тупик, 5 · у Samkharadze</span>
+        </a>
         <iframe
           id="mapFrame"
           class="map-frame"
@@ -968,7 +1009,7 @@
         calBtn: 'Запланировать звонок', calSub: '30 минут · по вашему часовому поясу',
         calTitle: 'Назначить 30-мин встречу', calNote: 'Слоты подстраиваются под ваш часовой пояс.', calDirect: 'Открыть в новой вкладке →',
         tabPhoto: 'Фото', tabPlan: 'План', tabVideo: 'Видео', tabMap: 'Карта',
-        mapTitle: 'Расположение и подъезд', mapHint: 'Теймураза Бочоришвили, 2-й тупик, 5 · рядом с Dr. Samkharadze\'s Home · м. Ахметели / Сараджишвили', mapExternal: 'Открыть в Google Maps →', poiAll: 'Все', poiMarkets: 'Маркеты', poiSchools: 'Школы', poiTransit: 'Транспорт',
+        mapTitle: 'Расположение и подъезд', mapHint: 'Теймураза Бочоришвили, 2-й тупик, 5 · рядом с Dr. Samkharadze\'s Home · м. Ахметели / Сараджишвили', mapAnchorLabel: '2-й тупик, 5 · у Samkharadze', mapExternal: 'Открыть в Google Maps →', poiAll: 'Все', poiMarkets: 'Маркеты', poiSchools: 'Школы', poiTransit: 'Транспорт',
         planTitle: 'Планировка помещения', aboutTitle: 'О помещении',
         videoDesc: 'Универсальное коммерческое помещение 160.9 м² на 1-м этаже с витринами и тремя отдельными входами.',
         specArea: 'Площадь', specFloor: 'Этаж', specEntrances: 'Входы', specState: 'Состояние', specStateVal: 'Чёрный каркас',
@@ -986,7 +1027,7 @@
         calBtn: 'Book a Call', calSub: '30 min · in your time zone',
         calTitle: 'Schedule a 30-min call', calNote: 'Slots sync automatically with your local time zone.', calDirect: 'Open in new tab →',
         tabPhoto: 'Photos', tabPlan: 'Floor Plan', tabVideo: 'Video', tabMap: 'Map',
-        mapTitle: 'Location & access', mapHint: 'Teimuraz Bochorishvili 2nd Dead End, 5 · near Dr. Samkharadze\'s Home · Metro Akhmeteli / Sarajishvili', mapExternal: 'Open in Google Maps →', poiAll: 'All', poiMarkets: 'Markets', poiSchools: 'Schools', poiTransit: 'Transit',
+        mapTitle: 'Location & access', mapHint: 'Teimuraz Bochorishvili 2nd Dead End, 5 · near Dr. Samkharadze\'s Home · Metro Akhmeteli / Sarajishvili', mapAnchorLabel: '2nd Dead End, 5 · near Samkharadze', mapExternal: 'Open in Google Maps →', poiAll: 'All', poiMarkets: 'Markets', poiSchools: 'Schools', poiTransit: 'Transit',
         planTitle: 'Floor plan', aboutTitle: 'About the space',
         videoDesc: 'Versatile 160.9 m² ground-floor commercial space with storefronts and three separate entrances.',
         specArea: 'Area', specFloor: 'Floor', specEntrances: 'Entrances', specState: 'Condition', specStateVal: 'Shell & core',
@@ -1004,7 +1045,7 @@
         calBtn: 'ზარის დაჯავშნა', calSub: '30 წთ · თქვენს დროის ზონაში',
         calTitle: '30-წუთიანი ზარის დაჯავშნა', calNote: 'სლოტები ავტომატურად ერგება თქვენს დროის ზონას.', calDirect: 'ახალ ჩანართში გახსნა →',
         tabPhoto: 'ფოტო', tabPlan: 'გეგმა', tabVideo: 'ვიდეო', tabMap: 'რუკა',
-        mapTitle: 'მდებარეობა და მისასვლელი', mapHint: 'თეიმურაზ ბოჭორიშვილის მე-2 ჩიხი, 5 · Dr. Samkharadze\'s Home-თან · მეტრო ახმეტელი / სარაჯიშვილი', mapExternal: 'Google Maps-ში გახსნა →', poiAll: 'ყველა', poiMarkets: 'მარკეტები', poiSchools: 'სკოლები', poiTransit: 'ტრანსპორტი',
+        mapTitle: 'მდებარეობა და მისასვლელი', mapHint: 'თეიმურაზ ბოჭორიშვილის მე-2 ჩიხი, 5 · Dr. Samkharadze\'s Home-თან · მეტრო ახმეტელი / სარაჯიშვილი', mapAnchorLabel: 'მე-2 ჩიხი, 5 · სამხარაძესთან', mapExternal: 'Google Maps-ში გახსნა →', poiAll: 'ყველა', poiMarkets: 'მარკეტები', poiSchools: 'სკოლები', poiTransit: 'ტრანსპორტი',
         planTitle: 'გეგმარება', aboutTitle: 'ფართის შესახებ',
         videoDesc: 'უნივერსალური 160.9 მ² კომერციული ფართი 1-ელ სართულზე, ვიტრინებით და 3 დამოუკიდებელი შესასვლელით.',
         specArea: 'ფართობი', specFloor: 'სართული', specEntrances: 'შესასვლელი', specState: 'მდგომარეობა', specStateVal: 'შავი კარკასი',
@@ -1096,7 +1137,6 @@
     const fmt = n => Math.round(n).toLocaleString('en-US');
 
     function renderPrice() {
-      const dict = i18n[currentLang] || i18n.ru;
       const rate = rates[currentCur];
       const sym = symbols[currentCur];
       const sqmVal = sqmUsd * rate;
@@ -1153,15 +1193,17 @@
       if (e.key === 'Escape') calModal.classList.remove('open');
     });
 
-
     // === АДРЕС ДЛЯ КАРТЫ (менять только здесь) ===
     const MAP_ADDRESS = "41.7918, 44.8108"; // ориентир рядом с Dr. Samkharadze's Home (уточни кликом на карте)
     const mapFrame = document.getElementById('mapFrame');
     const mapExtLink = document.getElementById('mapExtLink');
+    const mapAnchor = document.getElementById('mapAnchor');
     if (mapFrame && mapExtLink) {
       const q = encodeURIComponent(MAP_ADDRESS);
+      const extUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
       mapFrame.src = `https://maps.google.com/maps?q=${q}&hl=${currentLang}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-      mapExtLink.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+      mapExtLink.href = extUrl;
+      if (mapAnchor) mapAnchor.href = extUrl;
     }
 
     setPhoto(0);
