@@ -40,3 +40,17 @@
   --dark: var(--color-dark);
   --radius: var(--radius-card);
 }
+
+/* Централизованные иконки соцсетей в футере */
+.socials a {
+  color: var(--color-icon, var(--color-brand));
+}
+
+/* Тёмный текст вторичной кнопки на главной */
+.cta-secondary {
+  color: var(--color-dark, var(--color-text));
+}
+
+.cta-secondary small {
+  color: var(--color-text);
+}
