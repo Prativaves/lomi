@@ -192,7 +192,7 @@ body {
 .tab-panel.active { display: block; }
 
 .card {
-  background: var(--surface);
+  background: var(--color-card-bg, var(--color-surface));
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px;
@@ -212,7 +212,7 @@ body {
   aspect-ratio: 16 / 10;
   border-radius: 12px;
   overflow: hidden;
-  background: ##dde3ea;
+  background: var(--color-stage-bg, #dde3ea);
 }
 .carousel-stage img {
   width: 100%;
