@@ -1,0 +1,57 @@
+@font-face {
+  font-family: "InterLocal";
+  src: url("./fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "InterLocal";
+  src: url("./fonts/inter-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "InterLocal";
+  src: url("./fonts/inter-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BPG110ModLocal";
+  src: url("./fonts/mod-regular.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BPG110ModLocal";
+  src: url("./fonts/mod-regularbold.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BPG110ModCaps";
+  src: url("./fonts/mod-caps.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BPG110ModCaps";
+  src: url("./fonts/mod-capsbold.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+html[lang="ka"] body {
+  font-family: "BPG110ModLocal", "InterLocal", system-ui, sans-serif;
+}
+
+html[lang="ka"] .eyebrow {
+  font-family: "BPG110ModCaps", "BPG110ModLocal", system-ui, sans-serif;
+}
