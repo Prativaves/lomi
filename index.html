@@ -103,6 +103,20 @@
       display: block;
       mix-blend-mode: multiply;
     }
+    .brand-logo-mask {
+      display: inline-block;
+      background-color: var(--color-icon, var(--color-brand, currentColor));
+      -webkit-mask: url("./lion-logo.svg") no-repeat center / contain;
+      mask: url("./lion-logo.svg") no-repeat center / contain;
+    }
+    .nav-logo-mask {
+      width: 106px;
+      height: 34px;
+    }
+    .footer-logo-mask {
+      width: 69px;
+      height: 22px;
+    }
     .footer-logo {
       height: 22px;
       width: auto;
@@ -455,7 +469,7 @@
   <header>
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="./" aria-label="lomi.ge">
-        <img src="./lion-logo.svg" alt="lomi.ge" onerror="this.style.display='none'">
+        <span class="brand-logo-mask nav-logo-mask" role="img" aria-label="lomi.ge"></span>
       </a>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" data-lang="ka" aria-pressed="false">ქა</button>
@@ -579,7 +593,7 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-left">
-        <img class="footer-logo" src="./lion-logo.svg" alt="LOMI" onerror="this.style.display='none'">
+        <span class="brand-logo-mask footer-logo-mask" role="img" aria-label="LOMI"></span>
         <a class="footer-phone" href="tel:+995571007986">+995 571 007 986</a>
         <div class="socials" aria-label="Social links">
           <a href="https://t.me/lomi_ge" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
