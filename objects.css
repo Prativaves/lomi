@@ -212,7 +212,7 @@ body {
   aspect-ratio: 16 / 10;
   border-radius: 12px;
   overflow: hidden;
-  background: #e9ecef;
+  background: ##dde3ea;
 }
 .carousel-stage img {
   width: 100%;
