@@ -2,7 +2,7 @@
 html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif);
-  background: var(--bg);
+  background: var(--color-object-bg, #f6f7f9);
   color: var(--text);
   line-height: 1.5;
 }
@@ -192,7 +192,7 @@ body {
 .tab-panel.active { display: block; }
 
 .card {
-  background: var(--color-card-bg, var(--color-surface));
+  background: var(--color-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px;
