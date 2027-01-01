@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy &amp; Terms of Use — LOMI</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon-lomi.svg" />
   <link rel="stylesheet" href="../theme.css" />
+  <link rel="stylesheet" href="../objects.css" />
   <link rel="stylesheet" href="../typography.css" />
   <style>
     body {
@@ -30,27 +32,6 @@
       color: var(--color-text, #16181d);
       text-decoration: none;
       font-weight: 600;
-    }
-    .legal-lang {
-      display: inline-flex;
-      gap: 6px;
-      background: var(--color-surface, #ffffff);
-      border: 1px solid var(--color-border, #e4e7ec);
-      border-radius: 999px;
-      padding: 4px;
-    }
-    .legal-lang button {
-      border: 0;
-      background: transparent;
-      color: var(--color-muted, #667085);
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .legal-lang button.active {
-      background: var(--color-dark, #111827);
-      color: #ffffff;
     }
     .legal-card {
       background: var(--color-surface, #ffffff);
@@ -86,10 +67,10 @@
   <main class="legal-wrap">
     <div class="legal-topbar">
       <a class="legal-back" href="../" id="backLink">← LOMI</a>
-      <div class="legal-lang" role="group" aria-label="Language">
-        <button type="button" data-lang="ka">KA</button>
-        <button type="button" data-lang="ru">RU</button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ka">ქა</button>
         <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ru">RU</button>
       </div>
     </div>
 
@@ -200,13 +181,13 @@
       document.getElementById('acceptance').textContent = d.acceptance;
       document.getElementById('sign').innerHTML = d.sign;
 
-      document.querySelectorAll('.legal-lang button').forEach((btn) => {
+      document.querySelectorAll('.lang-switch button').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.lang === code);
       });
       try { localStorage.setItem(STORAGE_KEY, code); } catch (_) {}
     }
 
-    document.querySelectorAll('.legal-lang button').forEach((btn) => {
+    document.querySelectorAll('.lang-switch button').forEach((btn) => {
       btn.addEventListener('click', () => applyLang(btn.dataset.lang));
     });
 
