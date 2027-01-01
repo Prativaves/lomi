@@ -546,7 +546,7 @@
 
       <div class="footer-right">
         <span>Copyright © 2026 LOMI</span>
-        <a class="legal-link" id="legal-link" href="#privacy-terms" onclick="openLegalWindow(event)">Privacy &amp; Terms</a>
+        <a class="legal-link" id="legal-link" href="/privacy/">Privacy &amp; Terms</a>
       </div>
     </div>
   </footer>
@@ -662,14 +662,6 @@
       });
       try { localStorage.setItem("lomi_lang", lang); } catch (e) {}
     }
-
-    function openLegalWindow(e) {
-      e.preventDefault();
-      modal.classList.remove("open");
-      calModal.classList.remove("open");
-      legalModal.classList.add("open");
-    }
-
     document.querySelectorAll(".brand").forEach((link) => {
       link.addEventListener("click", (e) => {
         if (window.location.pathname === "/" || window.location.pathname === "/index.html") {
@@ -691,15 +683,8 @@
     modal.addEventListener("click", (e) => {
       if (e.target === modal) modal.classList.remove("open");
     });
-
-    legalClose.addEventListener("click", () => legalModal.classList.remove("open"));
-    legalModal.addEventListener("click", (e) => {
-      if (e.target === legalModal) legalModal.classList.remove("open");
-    });
-
     openCalBtn.addEventListener("click", () => {
       modal.classList.remove("open");
-      legalModal.classList.remove("open");
       if (window.location.protocol !== "https:" && window.location.protocol !== "http:") {
         window.open(CAL_URL, "_blank", "noopener,noreferrer");
         return;
