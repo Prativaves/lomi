@@ -264,7 +264,7 @@
     const CAL_EMBED_URL = "https://cal.com/eduard-pipia/30min?embed=true";
 
     const gallery = [
-      { src: 'media/facade.jpg', ru: 'Фасад', en: 'Facade', ka: 'ფასადი' },
+      { src: 'media/facade.jpg', : 'Фасад', en: 'Facade', ka: 'ფასადი' },
       { src: 'media/concrete-1.jpg', ru: 'Внутри • бетон', en: 'Inside • concrete', ka: 'შიგნით • ბეტონი' },
       { src: 'media/supermarket.jpg', ru: 'სუპერმარკეტი / SUPERMARKET', en: 'სუპერმარკეტი / SUPERMARKET', ka: 'სუპერმარკეტი / SUPERMARKET' },
       { src: 'media/pharmacy.jpg', ru: 'აფთიაქი / PHARMACY', en: 'აფთიაქი / PHARMACY', ka: 'აფთიაქი / PHARMACY' },
@@ -290,7 +290,8 @@
         descBody: 'Первый этаж с фасадными витринами и тремя раздельными входами. Удобно разделить торговый зал, выдачу и разгрузку под ритейл, сервис или офис.',
         chipAreaTitle: 'Площадь', chipFloorTitle: 'Этаж / этажность', chipEntrancesTitle: 'Количество входов',
         chipAreaLbl: 'Площадь', chipFloorLbl: 'Этаж', chipEntrancesLbl: 'Входа'
-      },
+        legal: 'Конфиденциальность и условия'
+        },
       en: {
         title: 'Commercial Space, Gldani',
         subtitle: 'Teimuraz Bochorishvili 2nd Dead End, 5 • 160.9 m² • Floor 1/10 • 3 entrances',
@@ -308,6 +309,7 @@
         descBody: 'Ground floor with storefronts and three separate entrances for flexible zoning. Suitable for separating sales, pickup, and deliveries across retail, service, or office use.',
         chipAreaTitle: 'Area', chipFloorTitle: 'Floor / storeys', chipEntrancesTitle: 'Entrances',
         chipAreaLbl: 'Area', chipFloorLbl: 'Floor', chipEntrancesLbl: 'Entrances'
+        legal: 'Privacy & Terms'
       },
       ka: {
         title: 'კომერციული ფართი, გლდანი',
@@ -326,6 +328,7 @@
         descBody: 'პირველი სართული ვიტრინებით და სამი დამოუკიდებელი შესასვლელით ზონირებისთვის. მარტივად იყოფა სავაჭრო სივრცედ, გაცემის წერტილად და მიწოდების ზონად.',
         chipAreaTitle: 'ფართობი', chipFloorTitle: 'სართული / სართულიანობა', chipEntrancesTitle: 'შესასვლელები',
         chipAreaLbl: 'ფართი', chipFloorLbl: 'სართული', chipEntrancesLbl: 'შესასვლელი'
+        legal: 'კონფიდენციალურობა და პირობები'
       }
     };
 
@@ -394,6 +397,9 @@
       document.querySelectorAll('.lang-switch button').forEach(b => {
         b.classList.toggle('active', b.dataset.lang === currentLang);
       });
+    const legalEl = document.getElementById('legalLink');
+    if (legalEl && dict.legal) legalEl.textContent = dict.legal;
+    try { localStorage.setItem('lomi_lang', currentLang); } catch (_) {}
       setPhoto(currentPhotoIdx);
       renderPrice();
     }
